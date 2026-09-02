@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://clwp3x1najlqe"]
+
+[ext_resource type="Script" uid="uid://c222rwbxij4yy" path="res://recruter.gd" id="1_13cnl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
+size = Vector2(40, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13cnl"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wch8p"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64kv2"]
+bg_color = Color(0.11119685, 0.11119685, 0.11119678, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f70n2"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8oa05"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+corner_radius_top_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_huwnj"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uml2y"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xynp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kogb0"]
+bg_color = Color(0.664736, 0.512679, 0.44012332, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgt06"]
+bg_color = Color(0.37518024, 0.6139397, 0.8867421, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0hkp"]
+bg_color = Color(0.8166296, 0.25358444, 0.27089092, 1)
+
+[node name="Recruter" type="CharacterBody2D" unique_id=686930094]
+script = ExtResource("1_13cnl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1760901410]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="body" type="Panel" parent="." unique_id=1826278722]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_13cnl")
+
+[node name="head" type="Panel" parent="." unique_id=1767958549]
+offset_left = -20.0
+offset_top = -55.0
+offset_right = 20.0
+offset_bottom = -25.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wch8p")
+
+[node name="Hair" type="Panel" parent="." unique_id=1575980282]
+offset_left = -20.0
+offset_top = -57.0
+offset_right = 20.0
+offset_bottom = -45.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_64kv2")
+
+[node name="Shoulders" type="Panel" parent="." unique_id=1999051992]
+offset_left = -28.0
+offset_top = -25.0
+offset_right = 28.0
+offset_bottom = -5.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f70n2")
+
+[node name="Armleft" type="Panel" parent="." unique_id=1274332543]
+offset_left = -32.0
+offset_top = -20.0
+offset_right = -22.0
+offset_bottom = 15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8oa05")
+
+[node name="Armright" type="Panel" parent="." unique_id=1828785694]
+offset_left = 22.0
+offset_top = -20.0
+offset_right = 32.0
+offset_bottom = 15.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_huwnj")
+
+[node name="Legleft" type="Panel" parent="." unique_id=1109843497]
+offset_left = -17.0
+offset_top = 30.0
+offset_right = -5.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uml2y")
+
+[node name="Legright" type="Panel" parent="." unique_id=453194224]
+offset_left = 5.0
+offset_top = 30.0
+offset_right = 17.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_uml2y")
+
+[node name="Pants" type="Panel" parent="." unique_id=1048482374]
+offset_left = -20.0
+offset_top = 18.0
+offset_right = 20.0
+offset_bottom = 36.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+
+[node name="Footleft" type="Panel" parent="." unique_id=579159423]
+offset_left = -18.0
+offset_top = 62.0
+offset_right = -4.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kogb0")
+
+[node name="Footright" type="Panel" parent="." unique_id=364508270]
+offset_left = 4.0
+offset_top = 62.0
+offset_right = 18.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kogb0")
+
+[node name="Eyeleft" type="Panel" parent="." unique_id=1105733219]
+offset_left = -12.0
+offset_top = -38.0
+offset_right = -6.0
+offset_bottom = -32.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="Eyeright" type="Panel" parent="." unique_id=588797853]
+offset_left = 6.0
+offset_top = -38.0
+offset_right = 12.0
+offset_bottom = -32.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="Mouth" type="Panel" parent="." unique_id=1665410976]
+offset_left = -6.0
+offset_top = -28.0
+offset_right = 6.0
+offset_bottom = -25.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=54011247]

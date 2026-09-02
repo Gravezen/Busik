@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://82iulmcrd2d6"]
 
-[ext_resource type="Script" uid="uid://bstrc2ybqn4j1" path="res://player.gd" id="1_ig7tw"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
-size = Vector2(50, 50)
+[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://recruter.tscn" id="1_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64kv2"]
 size = Vector2(1152, 50)
@@ -16,20 +13,8 @@ size = Vector2(648, 50)
 
 [node name="Node2D" type="Node2D" unique_id=426098265]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=600093532]
-position = Vector2(583, 257)
-script = ExtResource("1_ig7tw")
-
-[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1783921072]
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
-color = Color(0.8392157, 0.24313726, 0.28235295, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=680557827]
-shape = SubResource("RectangleShape2D_1xynp")
+[node name="Recruter" parent="." unique_id=686930094 instance=ExtResource("1_0xm2m")]
+position = Vector2(576, 324)
 
 [node name="Wall" type="StaticBody2D" parent="." unique_id=2057653159]
 position = Vector2(576, -25)
