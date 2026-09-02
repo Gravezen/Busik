@@ -5,9 +5,19 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
 size = Vector2(50, 50)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64kv2"]
+size = Vector2(1152, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(648, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(648, 50)
+
 [node name="Node2D" type="Node2D" unique_id=426098265]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=600093532]
+position = Vector2(583, 257)
 script = ExtResource("1_ig7tw")
 
 [node name="ColorRect" type="ColorRect" parent="Player" unique_id=1783921072]
@@ -15,6 +25,62 @@ offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0
 offset_bottom = 25.0
+color = Color(0.8392157, 0.24313726, 0.28235295, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=680557827]
 shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="Wall" type="StaticBody2D" parent="." unique_id=2057653159]
+position = Vector2(576, -25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall" unique_id=1072352452]
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="ColorRect" type="ColorRect" parent="Wall" unique_id=2108495668]
+offset_left = -576.0
+offset_top = -25.0
+offset_right = 576.0
+offset_bottom = 25.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Wall2" type="StaticBody2D" parent="." unique_id=941538621]
+position = Vector2(576, 673)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall2" unique_id=1410435221]
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="ColorRect" type="ColorRect" parent="Wall2" unique_id=1704953574]
+offset_left = -576.0
+offset_top = -25.0
+offset_right = 576.0
+offset_bottom = 25.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Wall3" type="StaticBody2D" parent="." unique_id=203060117]
+position = Vector2(-25, 324)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall3" unique_id=154212452]
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="ColorRect" type="ColorRect" parent="Wall3" unique_id=280906822]
+offset_left = -324.0
+offset_top = -25.0
+offset_right = 324.0
+offset_bottom = 25.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Wall4" type="StaticBody2D" parent="." unique_id=232445444]
+position = Vector2(1177, 324)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall4" unique_id=1918186107]
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="ColorRect" type="ColorRect" parent="Wall4" unique_id=1458147562]
+offset_left = -324.0
+offset_top = -25.0
+offset_right = 324.0
+offset_bottom = 25.0
+metadata/_edit_use_anchors_ = true
