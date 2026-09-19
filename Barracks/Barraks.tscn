@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://drin1x3r3spiu"]
 
-[ext_resource type="Texture2D" uid="uid://dwqsroquu2bhn" path="res://Wall live room.png" id="1_4f8m2"]
-[ext_resource type="Texture2D" uid="uid://6ehgmxgxp388" path="res://floor_wood_burgundy_small_512x341.png" id="2_4kyrt"]
-[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://recruter.tscn" id="3_hff3x"]
-[ext_resource type="Texture2D" uid="uid://ksmry5tmbol8" path="res://DoorKladovka_Frame_500x1200_CORRECTED.png" id="4_hff3x"]
-[ext_resource type="Script" uid="uid://dfjs7ae08wns1" path="res://door_1.gd" id="5_djnp2"]
-[ext_resource type="Shader" uid="uid://cjn7be7dc8vva" path="res://Barraks.gdshader" id="5_dqmb6"]
-[ext_resource type="Texture2D" uid="uid://ceyijegppk5ju" path="res://DoorKladovka_Leaf_500x1200_CORRECTED.png" id="5_gigh5"]
+[ext_resource type="Texture2D" uid="uid://dwqsroquu2bhn" path="res://Barracks/Wall live room.png" id="1_4f8m2"]
+[ext_resource type="Texture2D" uid="uid://6ehgmxgxp388" path="res://Barracks/floor_wood_burgundy_small_512x341.png" id="2_4kyrt"]
+[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://Barracks/recruter.tscn" id="3_hff3x"]
+[ext_resource type="Texture2D" uid="uid://ksmry5tmbol8" path="res://Barracks/DoorKladovka_Frame_500x1200_CORRECTED.png" id="4_hff3x"]
+[ext_resource type="Script" uid="uid://dfjs7ae08wns1" path="res://Barracks/door_1.gd" id="5_djnp2"]
+[ext_resource type="Shader" uid="uid://cjn7be7dc8vva" path="res://Barracks/Barraks.gdshader" id="5_dqmb6"]
+[ext_resource type="Texture2D" uid="uid://ceyijegppk5ju" path="res://Barracks/DoorKladovka_Leaf_500x1200_CORRECTED.png" id="5_gigh5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64kv2"]
 bg_color = Color(0.86222756, 0.4860093, 0.3057416, 1)

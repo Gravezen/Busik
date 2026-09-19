@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwqsroquu2bhn"
-path="res://.godot/imported/Wall live room.png-3c3bc16be6c496ff13c34c1ba403512a.ctex"
+uid="uid://ksmry5tmbol8"
+path="res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-1bd97d7a2b82893dd1e9dbfef60dfb6b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Wall live room.png"
-dest_files=["res://.godot/imported/Wall live room.png-3c3bc16be6c496ff13c34c1ba403512a.ctex"]
+source_file="res://Barracks/DoorKladovka_Frame_500x1200_CORRECTED.png"
+dest_files=["res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-1bd97d7a2b82893dd1e9dbfef60dfb6b.ctex"]
 
 [params]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://clwp3x1najlqe"]
 
-[ext_resource type="Script" uid="uid://c222rwbxij4yy" path="res://recruter.gd" id="1_13cnl"]
+[ext_resource type="Script" uid="uid://c222rwbxij4yy" path="res://Barracks/recruter.gd" id="1_13cnl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
 size = Vector2(40, 20)

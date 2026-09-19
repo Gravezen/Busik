@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cqdeivew36q0b"]
+
+[ext_resource type="Script" uid="uid://bmwjq02dc6anx" path="res://map.gd" id="1_3vi7k"]
+[ext_resource type="PackedScene" uid="uid://cqmmmo1tqan00" path="res://busik.tscn" id="1_gfjgm"]
+[ext_resource type="PackedScene" uid="uid://c2oeqyptabg1f" path="res://recruit.tscn" id="2_3h1ab"]
+[ext_resource type="PackedScene" uid="uid://c7tpqqes6no61" path="res://base.tscn" id="4_p5pve"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y35xu"]
+size = Vector2(20, 648)
+
+[node name="Map" type="Node2D" unique_id=1648936875]
+script = ExtResource("1_3vi7k")
+recruit_scene = ExtResource("2_3h1ab")
+
+[node name="Border" type="Node2D" parent="." unique_id=1504952931]
+
+[node name="Top" type="StaticBody2D" parent="Border" unique_id=1670693922]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Top" unique_id=283731160]
+position = Vector2(576, -10)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="bottom" type="StaticBody2D" parent="Border" unique_id=1004407894]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/bottom" unique_id=1280161140]
+position = Vector2(576, 658)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="Left" type="StaticBody2D" parent="Border" unique_id=2053600663]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Left" unique_id=2053365063]
+position = Vector2(-10, 324)
+shape = SubResource("RectangleShape2D_y35xu")
+
+[node name="Right" type="StaticBody2D" parent="Border" unique_id=1114245411]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Right" unique_id=631884516]
+position = Vector2(1162, 324)
+shape = SubResource("RectangleShape2D_y35xu")
+
+[node name="Base" parent="." unique_id=1622265807 instance=ExtResource("4_p5pve")]
+position = Vector2(700, 500)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=711795597]
+
+[node name="RecruitCounter" type="Label" parent="UI" unique_id=262836033]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 90.0
+offset_bottom = 28.0
+text = "Бродяги: 0"
+
+[node name="DeliveredCounter" type="Label" parent="UI" unique_id=1175290626]
+offset_left = 5.0
+offset_top = 25.0
+offset_right = 73.0
+offset_bottom = 48.0
+text = "Сдано: 0"
+
+[node name="busik" parent="." unique_id=1669919423 instance=ExtResource("1_gfjgm")]
+position = Vector2(576, 324)

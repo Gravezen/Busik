@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ceyijegppk5ju"
-path="res://.godot/imported/DoorKladovka_Leaf_500x1200_CORRECTED.png-844d887488c4a2da1d565563c8e36cff.ctex"
+uid="uid://bfjpenbpiwplc"
+path="res://.godot/imported/icon.svg-7579d1cdc6024968c43b7e534e96687c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://DoorKladovka_Leaf_500x1200_CORRECTED.png"
-dest_files=["res://.godot/imported/DoorKladovka_Leaf_500x1200_CORRECTED.png-844d887488c4a2da1d565563c8e36cff.ctex"]
+source_file="res://Barracks/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-7579d1cdc6024968c43b7e534e96687c.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

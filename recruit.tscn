@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c2oeqyptabg1f"]
+
+[ext_resource type="Script" uid="uid://dnntdrcm3bnfr" path="res://recruit.gd" id="1_55bhu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
+size = Vector2(30, 40)
+
+[node name="Recruit" type="Area2D" unique_id=148961908]
+script = ExtResource("1_55bhu")
+
+[node name="Body" type="ColorRect" parent="." unique_id=1395307327]
+offset_left = -15.0
+offset_top = -20.0
+offset_right = 15.0
+offset_bottom = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690722090]
+shape = SubResource("RectangleShape2D_1xynp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

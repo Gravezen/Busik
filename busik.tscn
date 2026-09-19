@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cqmmmo1tqan00"]
+
+[ext_resource type="Script" uid="uid://cmhmh04mkcden" path="res://busik.gd" id="1_8ywwc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
+size = Vector2(60, 100)
+
+[node name="Busik" type="CharacterBody2D" unique_id=1669919423]
+script = ExtResource("1_8ywwc")
+
+[node name="Panel" type="Panel" parent="." unique_id=1119950555]
+offset_left = -30.0
+offset_top = -50.0
+offset_right = 30.0
+offset_bottom = 50.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1331546490]
+shape = SubResource("RectangleShape2D_1xynp")
