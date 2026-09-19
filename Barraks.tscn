@@ -1,0 +1,1896 @@
+[gd_scene format=3 uid="uid://drin1x3r3spiu"]
+
+[ext_resource type="Texture2D" uid="uid://dwqsroquu2bhn" path="res://Wall live room.png" id="1_4f8m2"]
+[ext_resource type="Texture2D" uid="uid://6ehgmxgxp388" path="res://floor_wood_burgundy_small_512x341.png" id="2_4kyrt"]
+[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://recruter.tscn" id="3_hff3x"]
+[ext_resource type="Texture2D" uid="uid://ksmry5tmbol8" path="res://DoorKladovka_Frame_500x1200_CORRECTED.png" id="4_hff3x"]
+[ext_resource type="Script" uid="uid://dfjs7ae08wns1" path="res://door_1.gd" id="5_djnp2"]
+[ext_resource type="Shader" uid="uid://cjn7be7dc8vva" path="res://Barraks.gdshader" id="5_dqmb6"]
+[ext_resource type="Texture2D" uid="uid://ceyijegppk5ju" path="res://DoorKladovka_Leaf_500x1200_CORRECTED.png" id="5_gigh5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64kv2"]
+bg_color = Color(0.86222756, 0.4860093, 0.3057416, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wgt06"]
+size = Vector2(860, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sisv6"]
+size = Vector2(860, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q0hkp"]
+size = Vector2(40, 341)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fsiku"]
+size = Vector2(40, 341)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bm6kk"]
+size = Vector2(860, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wgt06"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.80932254, 0, 0.06431116, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
+size = Vector2(200, 40)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xynp"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_64kv2"]
+size = Vector2(30, 40)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q0hkp"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5oton"]
+size = Vector2(60, 341)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_af4cm"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4f8m2"]
+size = Vector2(40, 862)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kyrt"]
+size = Vector2(350, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hff3x"]
+size = Vector2(350, 20)
+
+[sub_resource type="Animation" id="Animation_hff3x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WallCenterAndDoor/Door1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_djnp2"]
+resource_name = "Close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WallCenterAndDoor/Door1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.05, 1), Vector2(0.5, 1), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gigh5"]
+resource_name = "open"
+length = 0.56666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WallCenterAndDoor/Door1:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 1), Vector2(0.05, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_djnp2"]
+_data = {
+&"RESET": SubResource("Animation_hff3x"),
+&"close": SubResource("Animation_djnp2"),
+&"open": SubResource("Animation_gigh5")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dqmb6"]
+shader = ExtResource("5_dqmb6")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gigh5"]
+size = Vector2(150, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af4cm"]
+size = Vector2(50, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jld5s"]
+size = Vector2(50, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djnp2"]
+size = Vector2(150, 20)
+
+[node name="Barraks" type="Node2D" unique_id=496593578]
+
+[node name="CentralFloor" type="Panel" parent="." unique_id=1531840343]
+offset_left = -950.0
+offset_top = 341.0
+offset_right = 2150.0
+offset_bottom = 521.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="CentralFloor" unique_id=1650189351]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SleepRoom" type="Node2D" parent="." unique_id=656364758]
+
+[node name="Walls" type="Node2D" parent="SleepRoom" unique_id=1507777581]
+
+[node name="WallSleepRoom" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=542274034]
+
+[node name="WallTexture" type="TextureRect" parent="SleepRoom/Walls/WallSleepRoom" unique_id=755075682]
+offset_top = -150.0
+offset_right = 860.0
+texture = ExtResource("1_4f8m2")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom" unique_id=108715992]
+position = Vector2(430, -10)
+shape = SubResource("RectangleShape2D_wgt06")
+
+[node name="WallSleepRoom4" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=923331188]
+position = Vector2(0, 892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom4" unique_id=1394117258]
+position = Vector2(430, -20)
+shape = SubResource("RectangleShape2D_wgt06")
+
+[node name="WallSleepRoom2" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=2107708364]
+position = Vector2(900, 0)
+
+[node name="WallTexture" type="TextureRect" parent="SleepRoom/Walls/WallSleepRoom2" unique_id=654254219]
+offset_top = -150.0
+offset_right = 860.0
+texture = ExtResource("1_4f8m2")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom2" unique_id=373846410]
+position = Vector2(430, -10)
+shape = SubResource("RectangleShape2D_sisv6")
+
+[node name="WallSleepRoom5" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=368930091]
+position = Vector2(860, 0)
+
+[node name="WallTexture" type="TextureRect" parent="SleepRoom/Walls/WallSleepRoom5" unique_id=1771872567]
+offset_top = 191.0
+offset_right = 40.0
+offset_bottom = 341.0
+texture = ExtResource("1_4f8m2")
+expand_mode = 1
+
+[node name="WallTexture2" type="TextureRect" parent="SleepRoom/Walls/WallSleepRoom5" unique_id=1767411251]
+offset_top = -149.0
+offset_right = 40.0
+offset_bottom = 192.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom5" unique_id=561873575]
+position = Vector2(20, 170)
+shape = SubResource("RectangleShape2D_q0hkp")
+
+[node name="WallSleepRoom6" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=1641664683]
+position = Vector2(860, 521)
+
+[node name="WallTexture2" type="TextureRect" parent="SleepRoom/Walls/WallSleepRoom6" unique_id=1736416991]
+offset_right = 40.0
+offset_bottom = 341.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom6" unique_id=246154755]
+position = Vector2(20, 170)
+shape = SubResource("RectangleShape2D_fsiku")
+
+[node name="WallSleepRoom3" type="StaticBody2D" parent="SleepRoom/Walls" unique_id=1576728306]
+position = Vector2(900, 892)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Walls/WallSleepRoom3" unique_id=100658821]
+position = Vector2(430, -20)
+shape = SubResource("RectangleShape2D_bm6kk")
+
+[node name="WindowSleepRoom1" type="TextureRect" parent="SleepRoom/Walls" unique_id=1104187028]
+offset_left = 120.0
+offset_top = -130.0
+offset_right = 300.0
+offset_bottom = -50.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/WindowSleepRoom1" unique_id=1609447247]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="WindowSleepRoom2" type="TextureRect" parent="SleepRoom/Walls" unique_id=116034004]
+offset_left = 500.0
+offset_top = -130.0
+offset_right = 680.0
+offset_bottom = -50.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/WindowSleepRoom2" unique_id=779896486]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="WindowSleepRoom3" type="TextureRect" parent="SleepRoom/Walls" unique_id=839709708]
+offset_left = 1050.0
+offset_top = -130.0
+offset_right = 1230.0
+offset_bottom = -50.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/WindowSleepRoom3" unique_id=492994467]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="WindowSleepRoom4" type="TextureRect" parent="SleepRoom/Walls" unique_id=412443656]
+offset_left = 1400.0
+offset_top = -130.0
+offset_right = 1580.0
+offset_bottom = -50.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/WindowSleepRoom4" unique_id=644777186]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="Radiator" type="TextureRect" parent="SleepRoom/Walls" unique_id=1144265124]
+offset_left = 220.0
+offset_top = -40.0
+offset_right = 820.0
+offset_bottom = -5.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/Radiator" unique_id=319116764]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="Radiator2" type="TextureRect" parent="SleepRoom/Walls" unique_id=909917556]
+offset_left = 1020.0
+offset_top = -40.0
+offset_right = 1620.0
+offset_bottom = -5.0
+
+[node name="DebugFrame" type="Panel" parent="SleepRoom/Walls/Radiator2" unique_id=1134761638]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 35.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wgt06")
+
+[node name="Floor" type="Node2D" parent="SleepRoom" unique_id=1229996383]
+
+[node name="FloorSleepRoom" type="TextureRect" parent="SleepRoom/Floor" unique_id=2046459674]
+offset_right = 860.0
+offset_bottom = 341.0
+texture = ExtResource("2_4kyrt")
+stretch_mode = 1
+
+[node name="FloorSleepRoom2" type="TextureRect" parent="SleepRoom/Floor" unique_id=631153471]
+offset_top = 521.0
+offset_right = 860.0
+offset_bottom = 862.0
+texture = ExtResource("2_4kyrt")
+stretch_mode = 1
+
+[node name="FloorSleepRoom3" type="TextureRect" parent="SleepRoom/Floor" unique_id=1035897145]
+offset_left = 900.0
+offset_right = 1760.0
+offset_bottom = 341.0
+texture = ExtResource("2_4kyrt")
+stretch_mode = 1
+
+[node name="FloorSleepRoom4" type="TextureRect" parent="SleepRoom/Floor" unique_id=214393296]
+offset_left = 900.0
+offset_top = 521.0
+offset_right = 1760.0
+offset_bottom = 862.0
+texture = ExtResource("2_4kyrt")
+stretch_mode = 1
+
+[node name="Sleeping_area" type="Node2D" parent="SleepRoom" unique_id=732084357]
+
+[node name="Bed" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1034163557]
+position = Vector2(320, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed" unique_id=2005492347]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed" unique_id=118421867]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed" unique_id=453216081]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed" unique_id=584847354]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed/Chear" unique_id=1712433313]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed/Chear" unique_id=1421550906]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed/Chear" unique_id=1895780144]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed" unique_id=1726902238]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed/Tumba" unique_id=231524888]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed/Tumba" unique_id=1242000323]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed/Tumba" unique_id=1612894429]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed2" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1671715418]
+position = Vector2(320, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed2" unique_id=644303903]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed2" unique_id=188549323]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed2" unique_id=576030105]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed2" unique_id=443585376]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed2/Chear" unique_id=1328447081]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed2/Chear" unique_id=68395272]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed2/Chear" unique_id=1858500817]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed2" unique_id=1656260246]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed2/Tumba" unique_id=829496999]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed2/Tumba" unique_id=1663707125]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed2/Tumba" unique_id=816052287]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed3" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1741299850]
+position = Vector2(320, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed3" unique_id=238146569]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed3" unique_id=1394534318]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed3" unique_id=1261285077]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed3" unique_id=68066995]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed3/Chear" unique_id=165292210]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed3/Chear" unique_id=666628907]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed3/Chear" unique_id=1025785087]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed3" unique_id=1534934659]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed3/Tumba" unique_id=1994178796]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed3/Tumba" unique_id=1515779455]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed3/Tumba" unique_id=761097231]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed4" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=197359442]
+position = Vector2(320, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed4" unique_id=971181495]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed4" unique_id=160552222]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed4" unique_id=1423041139]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed4" unique_id=2127563277]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed4/Chear" unique_id=1718656113]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed4/Chear" unique_id=1420905867]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed4/Chear" unique_id=1463143918]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed4" unique_id=223826418]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed4/Tumba" unique_id=1229838032]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed4/Tumba" unique_id=65886157]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed4/Tumba" unique_id=1062412718]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed5" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=43376988]
+position = Vector2(660, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed5" unique_id=400921166]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed5" unique_id=779191926]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed5" unique_id=1968078899]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed5" unique_id=974954333]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed5/Chear" unique_id=293021243]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed5/Chear" unique_id=1022166394]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed5/Chear" unique_id=595951413]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed5" unique_id=2013534718]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed5/Tumba" unique_id=1592501055]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed5/Tumba" unique_id=1742127919]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed5/Tumba" unique_id=1145426056]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed6" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=946223464]
+position = Vector2(660, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed6" unique_id=612167368]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed6" unique_id=1218673981]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed6" unique_id=1645204434]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed6" unique_id=1820552085]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed6/Chear" unique_id=680974144]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed6/Chear" unique_id=1226385579]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed6/Chear" unique_id=1324305849]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed6" unique_id=1258838651]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed6/Tumba" unique_id=2080482045]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed6/Tumba" unique_id=917331838]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed6/Tumba" unique_id=786777969]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed7" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=271965399]
+position = Vector2(660, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed7" unique_id=280363932]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed7" unique_id=1386390003]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed7" unique_id=1611999045]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed7" unique_id=1293154301]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed7/Chear" unique_id=1013623109]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed7/Chear" unique_id=676843539]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed7/Chear" unique_id=223331229]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed7" unique_id=253518285]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed7/Tumba" unique_id=1638616902]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed7/Tumba" unique_id=358429534]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed7/Tumba" unique_id=1658387811]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed8" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=191886443]
+position = Vector2(660, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed8" unique_id=253053553]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed8" unique_id=642853855]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed8" unique_id=283874502]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed8" unique_id=1175689563]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed8/Chear" unique_id=56716745]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed8/Chear" unique_id=1555298697]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed8/Chear" unique_id=513122607]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed8" unique_id=115911546]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed8/Tumba" unique_id=119713438]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed8/Tumba" unique_id=2106360981]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed8/Tumba" unique_id=144383139]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+
+[node name="Bed9" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1765733552]
+position = Vector2(320, 822)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed9" unique_id=1513764888]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed9" unique_id=2097418395]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed9" unique_id=991680147]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed9" unique_id=1515548717]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed9/Chear" unique_id=1434419453]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed9/Chear" unique_id=801451553]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed9/Chear" unique_id=2060537558]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed9" unique_id=2002748149]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed9/Tumba" unique_id=1531705160]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed9/Tumba" unique_id=483521940]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed9/Tumba" unique_id=1528230528]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed10" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=632864231]
+position = Vector2(320, 742)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed10" unique_id=473627265]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed10" unique_id=948277746]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed10" unique_id=1155157509]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed10" unique_id=1132311451]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed10/Chear" unique_id=1431190933]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed10/Chear" unique_id=452227772]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed10/Chear" unique_id=507804671]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed10" unique_id=441910462]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed10/Tumba" unique_id=291784448]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed10/Tumba" unique_id=1192800135]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed10/Tumba" unique_id=1466224412]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed11" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1906894974]
+position = Vector2(320, 662)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed11" unique_id=1384421508]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed11" unique_id=969198717]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed11" unique_id=383607856]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed11" unique_id=114764738]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed11/Chear" unique_id=152385996]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed11/Chear" unique_id=50183350]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed11/Chear" unique_id=263256712]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed11" unique_id=951011302]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed11/Tumba" unique_id=1724811464]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed11/Tumba" unique_id=1236651690]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed11/Tumba" unique_id=1665698562]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed12" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1367127171]
+position = Vector2(320, 582)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed12" unique_id=917315792]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed12" unique_id=2053331809]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed12" unique_id=1646911569]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed12" unique_id=725810764]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed12/Chear" unique_id=850833861]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed12/Chear" unique_id=170181979]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed12/Chear" unique_id=77809098]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed12" unique_id=1330360472]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed12/Tumba" unique_id=1540728513]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed12/Tumba" unique_id=1593988249]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed12/Tumba" unique_id=1676491576]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed13" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1557577717]
+position = Vector2(660, 822)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed13" unique_id=255472351]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed13" unique_id=165780500]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed13" unique_id=916439050]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed13" unique_id=290460567]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed13/Chear" unique_id=182322614]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed13/Chear" unique_id=1074516270]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed13/Chear" unique_id=101629955]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed13" unique_id=548614133]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed13/Tumba" unique_id=308930413]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed13/Tumba" unique_id=1294130573]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed13/Tumba" unique_id=946717950]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed14" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1867511915]
+position = Vector2(660, 742)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed14" unique_id=1959610000]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed14" unique_id=511006295]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed14" unique_id=1780948226]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed14" unique_id=295158914]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed14/Chear" unique_id=1053340351]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed14/Chear" unique_id=424290464]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed14/Chear" unique_id=1562457964]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed14" unique_id=1532909441]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed14/Tumba" unique_id=751918685]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed14/Tumba" unique_id=1755275559]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed14/Tumba" unique_id=1320596213]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed15" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1615052880]
+position = Vector2(660, 662)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed15" unique_id=1368689376]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed15" unique_id=517839884]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed15" unique_id=34709214]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed15" unique_id=985272207]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed15/Chear" unique_id=326704365]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed15/Chear" unique_id=2089074115]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed15/Chear" unique_id=653968589]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed15" unique_id=1605872717]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed15/Tumba" unique_id=1455397250]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed15/Tumba" unique_id=122613600]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed15/Tumba" unique_id=551381768]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed16" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1437446056]
+position = Vector2(660, 582)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed16" unique_id=615834870]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed16" unique_id=176549022]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed16" unique_id=1198784285]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed16" unique_id=1288029618]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed16/Chear" unique_id=905217021]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed16/Chear" unique_id=2092454858]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed16/Chear" unique_id=1249781443]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed16" unique_id=480360982]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed16/Tumba" unique_id=1120493081]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed16/Tumba" unique_id=1366449796]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed16/Tumba" unique_id=1790679913]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed17" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=2102225370]
+position = Vector2(1100, 582)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed17" unique_id=1175622645]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed17" unique_id=2093206118]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed17" unique_id=191278937]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed17" unique_id=1093552917]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed17/Chear" unique_id=1227901391]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed17/Chear" unique_id=2023976848]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed17/Chear" unique_id=790236840]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed17" unique_id=541862293]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed17/Tumba" unique_id=117911826]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed17/Tumba" unique_id=1509211971]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed17/Tumba" unique_id=1496942733]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed18" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=691696946]
+position = Vector2(1100, 662)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed18" unique_id=1054004000]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed18" unique_id=1513887679]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed18" unique_id=1958386675]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed18" unique_id=186291601]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed18/Chear" unique_id=553096648]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed18/Chear" unique_id=2096009876]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed18/Chear" unique_id=2036883702]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed18" unique_id=419342658]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed18/Tumba" unique_id=2137590419]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed18/Tumba" unique_id=1457111942]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed18/Tumba" unique_id=1158552995]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed19" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=916255915]
+position = Vector2(1100, 742)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed19" unique_id=21942662]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed19" unique_id=521389114]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed19" unique_id=1945982996]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed19" unique_id=1853900060]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed19/Chear" unique_id=1560480762]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed19/Chear" unique_id=1683733375]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed19/Chear" unique_id=1957636505]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed19" unique_id=1309487624]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed19/Tumba" unique_id=555640060]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed19/Tumba" unique_id=1057380442]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed19/Tumba" unique_id=167455325]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed20" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1431792987]
+position = Vector2(1100, 822)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed20" unique_id=671586095]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed20" unique_id=471377597]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed20" unique_id=242747213]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed20" unique_id=2082027723]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed20/Chear" unique_id=1136090006]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed20/Chear" unique_id=1094239105]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed20/Chear" unique_id=1905297614]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed20" unique_id=1447340320]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed20/Tumba" unique_id=1115776979]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed20/Tumba" unique_id=1425275308]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed20/Tumba" unique_id=830952700]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed21" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=349273891]
+position = Vector2(1420, 582)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed21" unique_id=2054597041]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed21" unique_id=42614394]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed21" unique_id=97055998]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed21" unique_id=948856280]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed21/Chear" unique_id=737603873]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed21/Chear" unique_id=1939270490]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed21/Chear" unique_id=1931739419]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed21" unique_id=1350229792]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed21/Tumba" unique_id=1054218530]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed21/Tumba" unique_id=1665149110]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed21/Tumba" unique_id=1450782251]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed22" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=792781288]
+position = Vector2(1420, 662)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed22" unique_id=1974731324]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed22" unique_id=447046011]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed22" unique_id=1875350449]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed22" unique_id=310682442]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed22/Chear" unique_id=1256822174]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed22/Chear" unique_id=717823656]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed22/Chear" unique_id=745350153]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed22" unique_id=88961283]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed22/Tumba" unique_id=565452852]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed22/Tumba" unique_id=166102018]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed22/Tumba" unique_id=1854363381]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed23" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=520534447]
+position = Vector2(1420, 742)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed23" unique_id=1876279337]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed23" unique_id=522051712]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed23" unique_id=1229109280]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed23" unique_id=1278663378]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed23/Chear" unique_id=1384482216]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed23/Chear" unique_id=1520493778]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed23/Chear" unique_id=743529787]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed23" unique_id=777932508]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed23/Tumba" unique_id=539080948]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed23/Tumba" unique_id=1758243594]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed23/Tumba" unique_id=97720953]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Bed24" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1243877377]
+position = Vector2(1420, 822)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed24" unique_id=1806539376]
+position = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_1xynp")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed24" unique_id=938326550]
+offset_top = -120.0
+offset_right = 200.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed24" unique_id=801908033]
+offset_right = 200.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1xynp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Chear" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed24" unique_id=1605270163]
+position = Vector2(-30, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed24/Chear" unique_id=1087001916]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed24/Chear" unique_id=1329708124]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed24/Chear" unique_id=677802894]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Tumba" type="StaticBody2D" parent="SleepRoom/Sleeping_area/Bed24" unique_id=658921823]
+position = Vector2(170, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Bed24/Tumba" unique_id=31544651]
+position = Vector2(15, 20)
+shape = SubResource("RectangleShape2D_64kv2")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Bed24/Tumba" unique_id=231744860]
+offset_top = -10.0
+offset_right = 30.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Bed24/Tumba" unique_id=1545137976]
+offset_right = 30.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_q0hkp")
+metadata/_edit_use_anchors_ = true
+
+[node name="Wardrobe" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=2026631756]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Wardrobe" unique_id=500253248]
+position = Vector2(30, 170.5)
+shape = SubResource("RectangleShape2D_5oton")
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Wardrobe" unique_id=2063804791]
+offset_right = 60.0
+offset_bottom = 341.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_af4cm")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Wardrobe" unique_id=1545659692]
+offset_top = -150.0
+offset_right = 60.0
+offset_bottom = 341.0
+
+[node name="Wardrobe2" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=991693112]
+position = Vector2(0, 521)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Wardrobe2" unique_id=1511530875]
+position = Vector2(30, 170.5)
+shape = SubResource("RectangleShape2D_5oton")
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Wardrobe2" unique_id=79396833]
+offset_right = 60.0
+offset_bottom = 341.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_af4cm")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Wardrobe2" unique_id=1977787488]
+offset_top = -150.0
+offset_right = 60.0
+offset_bottom = 341.0
+
+[node name="Wardrobe3" type="StaticBody2D" parent="SleepRoom/Sleeping_area" unique_id=1970139464]
+position = Vector2(1700, 521)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SleepRoom/Sleeping_area/Wardrobe3" unique_id=1431740914]
+position = Vector2(30, 170.5)
+shape = SubResource("RectangleShape2D_5oton")
+
+[node name="Panel" type="Panel" parent="SleepRoom/Sleeping_area/Wardrobe3" unique_id=1055738157]
+offset_right = 60.0
+offset_bottom = 341.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_af4cm")
+
+[node name="TextureRect" type="TextureRect" parent="SleepRoom/Sleeping_area/Wardrobe3" unique_id=2025382263]
+offset_top = -150.0
+offset_right = 60.0
+offset_bottom = 341.0
+
+[node name="WallCenter" type="StaticBody2D" parent="." unique_id=13315774]
+position = Vector2(1760, 0)
+
+[node name="WallTexture" type="TextureRect" parent="WallCenter" unique_id=474487504]
+offset_top = 191.0
+offset_right = 40.0
+offset_bottom = 341.0
+texture = ExtResource("1_4f8m2")
+expand_mode = 1
+
+[node name="WallTexture2" type="TextureRect" parent="WallCenter" unique_id=976580135]
+offset_top = -149.0
+offset_right = 40.0
+offset_bottom = 192.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter" unique_id=1742120320]
+position = Vector2(20, 170)
+shape = SubResource("RectangleShape2D_q0hkp")
+
+[node name="WallCenter2" type="StaticBody2D" parent="." unique_id=234884331]
+position = Vector2(1760, 521)
+
+[node name="WallTexture2" type="TextureRect" parent="WallCenter2" unique_id=914779568]
+offset_right = 40.0
+offset_bottom = 341.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter2" unique_id=1952240208]
+position = Vector2(20, 170)
+shape = SubResource("RectangleShape2D_q0hkp")
+
+[node name="WallCenter3" type="StaticBody2D" parent="." unique_id=691638900]
+position = Vector2(2150, 0)
+
+[node name="WallTexture2" type="TextureRect" parent="WallCenter3" unique_id=1112190497]
+offset_right = 40.0
+offset_bottom = 862.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter3" unique_id=622949935]
+position = Vector2(20, 431)
+shape = SubResource("RectangleShape2D_4f8m2")
+
+[node name="WallCenter4" type="StaticBody2D" parent="." unique_id=2110863841]
+position = Vector2(1800, 0)
+
+[node name="WallTexture" type="TextureRect" parent="WallCenter4" unique_id=20461035]
+offset_top = -150.0
+offset_right = 350.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter4" unique_id=350687830]
+position = Vector2(175, -10)
+shape = SubResource("RectangleShape2D_4kyrt")
+
+[node name="WallCenter5" type="StaticBody2D" parent="." unique_id=788271244]
+position = Vector2(1800, 892)
+
+[node name="WallTexture" type="TextureRect" parent="WallCenter5" unique_id=1850694974]
+offset_top = -150.0
+offset_right = 350.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter5" unique_id=1153734195]
+position = Vector2(175, -20)
+shape = SubResource("RectangleShape2D_hff3x")
+
+[node name="WallCenterAndDoor" type="StaticBody2D" parent="." unique_id=1462633302]
+position = Vector2(1800, 341)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WallCenterAndDoor" unique_id=1642287165]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_djnp2")
+
+[node name="WallTexture" type="TextureRect" parent="WallCenterAndDoor" unique_id=2085899798]
+material = SubResource("ShaderMaterial_dqmb6")
+offset_top = -150.0
+offset_right = 350.0
+texture = ExtResource("1_4f8m2")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenterAndDoor" unique_id=1952081356]
+position = Vector2(75, -10)
+shape = SubResource("RectangleShape2D_gigh5")
+
+[node name="Door1korob" type="TextureRect" parent="WallCenterAndDoor" unique_id=1275326130]
+offset_left = 140.0
+offset_top = -123.0
+offset_right = 210.0
+offset_bottom = 12.0
+texture = ExtResource("4_hff3x")
+expand_mode = 1
+
+[node name="Door1" type="AnimatableBody2D" parent="WallCenterAndDoor" unique_id=1418459654]
+position = Vector2(200, 0)
+script = ExtResource("5_djnp2")
+
+[node name="TextureRect" type="TextureRect" parent="WallCenterAndDoor/Door1" unique_id=1312471061]
+offset_left = -60.0
+offset_top = -123.0
+offset_right = 10.0
+offset_bottom = 12.0
+texture = ExtResource("5_gigh5")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenterAndDoor/Door1" unique_id=538805841]
+position = Vector2(-25, -5)
+shape = SubResource("RectangleShape2D_af4cm")
+
+[node name="Area2D" type="Area2D" parent="WallCenterAndDoor" unique_id=2042515523]
+position = Vector2(200, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenterAndDoor/Area2D" unique_id=1479600466]
+position = Vector2(-30, 0)
+shape = SubResource("RectangleShape2D_jld5s")
+
+[node name="WallCenter6" type="StaticBody2D" parent="." unique_id=1702267505]
+position = Vector2(2000, 341)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter6" unique_id=1034610649]
+position = Vector2(75, -10)
+shape = SubResource("RectangleShape2D_djnp2")
+
+[node name="WallCenter7" type="StaticBody2D" parent="." unique_id=1780140757]
+position = Vector2(1800, 521)
+
+[node name="WallTexture" type="TextureRect" parent="WallCenter7" unique_id=428644501]
+offset_top = -150.0
+offset_right = 150.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter7" unique_id=81952478]
+position = Vector2(75, 10)
+shape = SubResource("RectangleShape2D_gigh5")
+
+[node name="WallCenter8" type="StaticBody2D" parent="." unique_id=1835001991]
+position = Vector2(2000, 521)
+
+[node name="WallTexture" type="TextureRect" parent="WallCenter8" unique_id=1016402737]
+offset_top = -150.0
+offset_right = 150.0
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallCenter8" unique_id=1347054561]
+position = Vector2(75, 10)
+shape = SubResource("RectangleShape2D_djnp2")
+
+[node name="Recruter" parent="." unique_id=686930094 instance=ExtResource("3_hff3x")]
+position = Vector2(1937, 414)
+
+[connection signal="body_entered" from="WallCenterAndDoor/Area2D" to="WallCenterAndDoor/Door1" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="WallCenterAndDoor/Area2D" to="WallCenterAndDoor/Door1" method="_on_area_2d_body_exited"]
