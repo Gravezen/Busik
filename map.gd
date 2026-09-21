@@ -2,6 +2,7 @@ extends Node2D
 
 var delivered_count := 0
 var recruit_count := 0
+var cash := 0
 
 @export var recruit_scene: PackedScene
 
@@ -53,3 +54,25 @@ func add_recruit() -> void:
 func update_recruit_counter() -> void:
 	$UI/RecruitCounter.text = "Бродяги: " + str(recruit_count) + "/" + str($busik.capacity)
 	$UI/DeliveredCounter.text = "Сдано: " + str(delivered_count)
+	$UI/CashCounter.text = "Кэш: " + str(cash)
+
+func show_cash_popup(amount: int) -> void:
+	var popup = $Base/CashPopup
+	
+	popup.text = "+" + str(amount) + " бачей"
+	popup.visible = true
+	popup.modulate.a = 1.0
+	
+	var start_position = popup.position
+	popup.position = start_position
+	
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(popup, "position", start_position + Vector2(0, -40), 0.7)
+	tween.tween_property(popup, "modulate:a", 0.0, 0.7)
+	
+	await tween.finished
+	
+	popup.visible = false
+	popup.position = start_position
+	popup.modulate.a = 1.0
