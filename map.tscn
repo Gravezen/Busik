@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://bmwjq02dc6anx" path="res://map.gd" id="1_3vi7k"]
 [ext_resource type="PackedScene" uid="uid://cqmmmo1tqan00" path="res://busik.tscn" id="1_gfjgm"]
 [ext_resource type="PackedScene" uid="uid://c2oeqyptabg1f" path="res://recruit.tscn" id="2_3h1ab"]
+[ext_resource type="Script" uid="uid://dtmek4hw2kifv" path="res://minimap.gd" id="3_71pa8"]
 [ext_resource type="PackedScene" uid="uid://c7tpqqes6no61" path="res://base.tscn" id="4_p5pve"]
 [ext_resource type="AudioStream" uid="uid://cuy4twc4jts3y" path="res://Music/busik_industrial_metal_v2.wav" id="5_urblq"]
+[ext_resource type="Script" uid="uid://cvqu8as8b5mwa" path="res://road_generator.gd" id="6_iw27f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
-size = Vector2(1152, 20)
+size = Vector2(10000, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y35xu"]
-size = Vector2(20, 648)
+size = Vector2(20, 10000)
 
 [node name="Map" type="Node2D" unique_id=1648936875]
 script = ExtResource("1_3vi7k")
@@ -21,29 +23,26 @@ recruit_scene = ExtResource("2_3h1ab")
 [node name="Top" type="StaticBody2D" parent="Border" unique_id=1670693922]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Top" unique_id=283731160]
-position = Vector2(576, -10)
+position = Vector2(5000, -10)
 shape = SubResource("RectangleShape2D_1xynp")
 
 [node name="bottom" type="StaticBody2D" parent="Border" unique_id=1004407894]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Border/bottom" unique_id=1280161140]
-position = Vector2(576, 658)
+position = Vector2(5000, 10010)
 shape = SubResource("RectangleShape2D_1xynp")
 
 [node name="Left" type="StaticBody2D" parent="Border" unique_id=2053600663]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Left" unique_id=2053365063]
-position = Vector2(-10, 324)
+position = Vector2(-10, 5000)
 shape = SubResource("RectangleShape2D_y35xu")
 
 [node name="Right" type="StaticBody2D" parent="Border" unique_id=1114245411]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Right" unique_id=631884516]
-position = Vector2(1162, 324)
+position = Vector2(10010, 5000)
 shape = SubResource("RectangleShape2D_y35xu")
-
-[node name="Base" parent="." unique_id=1622265807 instance=ExtResource("4_p5pve")]
-position = Vector2(700, 500)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=711795597]
 
@@ -72,9 +71,28 @@ offset_bottom = 28.0
 grow_horizontal = 0
 text = "Кэш: 0"
 
-[node name="busik" parent="." unique_id=1669919423 instance=ExtResource("1_gfjgm")]
-position = Vector2(576, 324)
+[node name="Minimap" type="Panel" parent="UI" unique_id=224801161]
+offset_left = 20.0
+offset_top = 408.0
+offset_right = 240.0
+offset_bottom = 628.0
+
+[node name="MapView" type="Control" parent="UI/Minimap" unique_id=1897478963]
+anchors_preset = 0
+offset_right = 220.0
+offset_bottom = 220.0
+script = ExtResource("3_71pa8")
 
 [node name="map music" type="AudioStreamPlayer2D" parent="." unique_id=1584352361]
 stream = ExtResource("5_urblq")
 autoplay = true
+max_distance = 20000.0
+
+[node name="Roads" type="Node2D" parent="." unique_id=2095854000]
+script = ExtResource("6_iw27f")
+
+[node name="Base" parent="." unique_id=1622265807 instance=ExtResource("4_p5pve")]
+position = Vector2(4500, 5000)
+
+[node name="busik" parent="." unique_id=1669919423 instance=ExtResource("1_gfjgm")]
+position = Vector2(5000, 5000)

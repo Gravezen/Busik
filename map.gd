@@ -9,6 +9,9 @@ var cash := 0
 var rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
+	
+	place_base()
+
 	rng.randomize()
 	update_recruit_counter()
 	
@@ -22,8 +25,8 @@ func spawn_recruit() -> void:
 
 	while true:
 		spawn_position = Vector2(
-			rng.randi_range(50, 1102),
-			rng.randi_range(50, 598)
+			rng.randi_range(100, 9900),
+			rng.randi_range(100, 9900)
 		)
 
 		if not is_position_in_base(spawn_position):
@@ -76,3 +79,73 @@ func show_cash_popup(amount: int) -> void:
 	popup.visible = false
 	popup.position = start_position
 	popup.modulate.a = 1.0
+
+func place_base() -> void:
+
+	var roads = $Roads
+
+	var base = $Base
+
+	var base_size = base.get_node("Body").size
+
+	var found_position := false
+
+
+	for y_index in range(
+		roads.horizontal_roads.size() - 1
+	):
+
+		if found_position:
+			break
+
+
+		var y1 = roads.horizontal_roads[y_index]
+		var y2 = roads.horizontal_roads[y_index + 1]
+
+
+		for x_index in range(
+			roads.vertical_roads.size() - 1
+		):
+
+			if found_position:
+				break
+
+
+			var x1 = roads.vertical_roads[x_index]
+			var x2 = roads.vertical_roads[x_index + 1]
+
+
+			# Размер свободного квартала
+			var block_width = x2 - x1
+			var block_height = y2 - y1
+
+
+			# Нужен нормальный свободный участок
+			if block_width < base_size.x + 300:
+				continue
+
+			if block_height < base_size.y + 300:
+				continue
+
+
+			# Ставим базу у нижнего края квартала,
+			# прямо возле тротуара.
+			var base_x = (
+				x1
+				+ block_width * 0.5
+			)
+
+			var base_y = (
+				y2
+				- 120
+				- 70
+				- base_size.y * 0.5
+			)
+
+
+			base.position = Vector2(
+				base_x,
+				base_y
+			)
+
+			found_position = true
