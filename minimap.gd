@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 
 	queue_redraw()
 
+
 func is_edge_closed(
 	x_index: int,
 	y_index: int,
@@ -41,6 +42,7 @@ func is_edge_closed(
 		return false
 
 	return closed_edges[key] == direction
+
 
 func _draw() -> void:
 
@@ -142,6 +144,31 @@ func _draw() -> void:
 					0.30
 				)
 			)
+
+
+	# =====================================================
+	# RECRUITS
+	# =====================================================
+
+	var recruits = get_tree().current_scene.get_tree().get_nodes_in_group("recruits")
+
+	for recruit in recruits:
+
+		var recruit_position = (
+			recruit.global_position
+			* scale_factor
+		)
+
+		draw_circle(
+			recruit_position,
+			3.0,
+			Color(
+				1.0,
+				0.75,
+				0.10
+			)
+		)
+
 
 	# ======================================================
 	# BUSIK

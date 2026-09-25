@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-var speed := 200.0
+var speed := 1000.0
 var capacity := 5
 
 func _physics_process(_delta: float) -> void:

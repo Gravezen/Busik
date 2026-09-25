@@ -91,6 +91,8 @@ max_distance = 20000.0
 [node name="Roads" type="Node2D" parent="." unique_id=2095854000]
 script = ExtResource("6_iw27f")
 
+[node name="BaseVisual" type="Node2D" parent="." unique_id=716498277]
+
 [node name="Base" parent="." unique_id=1622265807 instance=ExtResource("4_p5pve")]
 position = Vector2(4500, 5000)
 
