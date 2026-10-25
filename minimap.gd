@@ -150,23 +150,21 @@ func _draw() -> void:
 	# RECRUITS
 	# =====================================================
 
-	var recruits = get_tree().current_scene.get_tree().get_nodes_in_group("recruits")
+	var people_manager = get_tree().current_scene.get_node("PeopleManager")
 
-	for recruit in recruits:
+	for person in people_manager.people:
 
-		var recruit_position = (
-			recruit.global_position
-			* scale_factor
-		)
+		if not person["is_active"]:
+			continue
+
+		var person_position: Vector2 = person["position"]
+
+		var recruit_position = person_position * scale_factor
 
 		draw_circle(
 			recruit_position,
 			3.0,
-			Color(
-				1.0,
-				0.75,
-				0.10
-			)
+			Color(1.0, 0.75, 0.10)
 		)
 
 

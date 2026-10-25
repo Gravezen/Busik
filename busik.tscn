@@ -18,9 +18,6 @@ offset_right = 30.0
 offset_bottom = 50.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_iw27f")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1331546490]
-shape = SubResource("RectangleShape2D_1xynp")
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2135693246]
 
 [node name="CashPopup" type="Label" parent="." unique_id=797414494]
@@ -32,3 +29,6 @@ offset_bottom = 15.0
 theme_override_colors/font_color = Color(0.20784314, 0.8784314, 0.43529412, 1)
 text = "+100 бачей"
 horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1331546490]
+shape = SubResource("RectangleShape2D_1xynp")

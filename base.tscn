@@ -3,29 +3,19 @@
 [ext_resource type="Script" uid="uid://bqf4xw224hs64" path="res://base.gd" id="1_rpg24"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
-size = Vector2(100, 100)
+size = Vector2(100, 140)
 
 [node name="Base" type="Area2D" unique_id=1622265807]
 script = ExtResource("1_rpg24")
 
 [node name="Body" type="ColorRect" parent="." unique_id=524723523]
 offset_left = -50.0
-offset_top = -50.0
+offset_top = -70.0
 offset_right = 50.0
-offset_bottom = 50.0
-color = Color(0.79910225, 0.32817703, 0.07666696, 1)
+offset_bottom = 70.0
+color = Color(0.32988414, 0.43117276, 0.9630328, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1241749448]
 shape = SubResource("RectangleShape2D_1xynp")
-
-[node name="CashPopup" type="Label" parent="." unique_id=1347681365]
-visible = false
-offset_left = -50.0
-offset_top = -80.0
-offset_right = 50.0
-offset_bottom = -50.0
-theme_override_colors/font_color = Color(0.20784314, 0.8784314, 0.43529412, 1)
-text = "+100 бачей"
-horizontal_alignment = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

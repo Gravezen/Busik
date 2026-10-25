@@ -11,30 +11,10 @@ var rng := RandomNumberGenerator.new()
 func _ready() -> void:
 	
 	place_base()
-
 	rng.randomize()
+	create_block_collisions()
 	update_recruit_counter()
 	
-	while true:
-		await get_tree().create_timer(5.0).timeout
-		spawn_recruit()
-
-func spawn_recruit() -> void:
-	var recruit = recruit_scene.instantiate()
-	var spawn_position := Vector2.ZERO
-
-	while true:
-		spawn_position = Vector2(
-			rng.randi_range(100, 9900),
-			rng.randi_range(100, 9900)
-		)
-
-		if not is_position_in_base(spawn_position):
-			break
-
-	recruit.position = spawn_position
-	add_child(recruit)
-
 func is_position_in_base(check_position: Vector2) -> bool:
 	var base = $Base
 	var base_size = base.get_node("Body").size
@@ -100,6 +80,64 @@ func show_cash_popup(amount: int) -> void:
 	popup.global_position = start_position
 	popup.modulate.a = 1.0
 	popup.rotation = 0.0
+
+
+func create_block_collisions() -> void:
+
+	var roads = $Roads
+
+	var obstacles = Node2D.new()
+	obstacles.name = "BlockCollisions"
+	add_child(obstacles)
+
+	for y_index in range(
+        roads.horizontal_roads.size() - 1
+    ):
+
+		var y1 = roads.horizontal_roads[y_index]
+		var y2 = roads.horizontal_roads[y_index + 1]
+
+		for x_index in range(
+            roads.vertical_roads.size() - 1
+        ):
+
+			var x1 = roads.vertical_roads[x_index]
+			var x2 = roads.vertical_roads[x_index + 1]
+
+			var block_width = x2 - x1
+			var block_height = y2 - y1
+
+			var base_position: Vector2 = $Base.position
+
+			var base_inside_block: bool = (
+                base_position.x > x1
+                and base_position.x < x2
+                and base_position.y > y1
+                and base_position.y < y2
+            )
+
+			if base_inside_block:
+				continue
+
+			var obstacle = StaticBody2D.new()
+
+			var shape = CollisionShape2D.new()
+			var rectangle = RectangleShape2D.new()
+
+			rectangle.size = Vector2(
+                block_width - 380.0,
+                block_height - 380.0
+            )
+
+			shape.shape = rectangle
+
+			obstacle.position = Vector2(
+                (x1 + x2) * 0.5,
+                (y1 + y2) * 0.5
+            )
+
+			obstacle.add_child(shape)
+			obstacles.add_child(obstacle)
 
 func place_base() -> void:
 
@@ -235,7 +273,8 @@ func place_base() -> void:
 	base.rotation = selected["rotation"]
 
 	$busik.position = base.position
-
+	$busik.rotation = base.rotation
+	
 	generate_base_area(selected)
 
 func generate_base_area(data: Dictionary) -> void:

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c7tpqqes6no61" path="res://base.tscn" id="4_p5pve"]
 [ext_resource type="AudioStream" uid="uid://cuy4twc4jts3y" path="res://Music/busik_industrial_metal_v2.wav" id="5_urblq"]
 [ext_resource type="Script" uid="uid://cvqu8as8b5mwa" path="res://road_generator.gd" id="6_iw27f"]
+[ext_resource type="Script" uid="uid://crw37ucdhaxw2" path="res://people_manager.gd" id="8_05x41"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
 size = Vector2(10000, 20)
@@ -95,6 +96,10 @@ script = ExtResource("6_iw27f")
 
 [node name="Base" parent="." unique_id=1622265807 instance=ExtResource("4_p5pve")]
 position = Vector2(4500, 5000)
+
+[node name="PeopleManager" type="Node2D" parent="." unique_id=552970831]
+script = ExtResource("8_05x41")
+recruit_scene = ExtResource("2_3h1ab")
 
 [node name="busik" parent="." unique_id=1669919423 instance=ExtResource("1_gfjgm")]
 position = Vector2(5000, 5000)
