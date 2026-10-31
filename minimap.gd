@@ -1,7 +1,7 @@
 extends Control
 
 
-const MAP_SIZE := 10000
+const MAP_SIZE := 15000
 const MINIMAP_SIZE := 220
 const ROAD_HALF := 120
 

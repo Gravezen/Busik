@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bwwcpg0pr4axi"]
+
+[ext_resource type="Script" uid="uid://daf50tgc56rhn" path="res://garage.gd" id="1_rao6x"]
+[ext_resource type="AudioStream" uid="uid://dmewdjc5ye4gc" path="res://music/Garage_dor.wav" id="2_mjmn4"]
+[ext_resource type="AudioStream" uid="uid://ce543344t3yj7" path="res://music/Garage.wav" id="3_0jmjn"]
+
+[node name="Garage" type="Control" unique_id=2006675825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rao6x")
+
+[node name="DimBackground" type="ColorRect" parent="." unique_id=1390525535]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27058825)
+
+[node name="GaragePanel" type="PanelContainer" parent="." unique_id=1428657585]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GaragePanel" unique_id=846841488]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="GaragePanel/VBoxContainer" unique_id=731295917]
+layout_mode = 2
+text = "ГАРАЖ"
+horizontal_alignment = 1
+
+[node name="RepairButton" type="Button" parent="GaragePanel/VBoxContainer" unique_id=1862418841]
+layout_mode = 2
+text = "Ремонт"
+
+[node name="UpgradeButton" type="Button" parent="GaragePanel/VBoxContainer" unique_id=2080426395]
+layout_mode = 2
+text = "Улучшения"
+
+[node name="CustomizeButton" type="Button" parent="GaragePanel/VBoxContainer" unique_id=443026313]
+layout_mode = 2
+text = "Внешний вид"
+
+[node name="ExitButton" type="Button" parent="GaragePanel/VBoxContainer" unique_id=2122211568]
+layout_mode = 2
+text = "Выехать"
+
+[node name="GarageDoorSound" type="AudioStreamPlayer" parent="." unique_id=1980044281]
+process_mode = 3
+stream = ExtResource("2_mjmn4")
+volume_db = -10.0
+
+[node name="GarageMusic" type="AudioStreamPlayer" parent="." unique_id=1025656717]
+process_mode = 3
+stream = ExtResource("3_0jmjn")

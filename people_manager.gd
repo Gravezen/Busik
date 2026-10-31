@@ -215,34 +215,64 @@ func create_people() -> void:
 				PERSON_SPEED_MIN,
 				PERSON_SPEED_MAX
 			),
+			"original_speed": 0.0,
+			"is_fleeing": false,
+			"is_frozen": false,
 			"is_active": false,
 			"visual": null
 		})
+
+		people[people.size() - 1]["original_speed"] = people[people.size() - 1]["speed"]
 
 # ============================================================
 # ОБНОВЛЯЕМ ЛОГИЧЕСКИХ ЛЮДЕЙ
 # ============================================================
 
 func update_people(delta: float) -> void:
+	var busik = get_parent().get_node("busik")
+	var busik_position: Vector2 = busik.global_position
+	var collection_active: bool = busik.is_collecting
+	var flee_radius_squared := 250.0 * 250.0
 
 	for person in people:
+		# Рекрутер, которого подбирают, не двигается
+		if collection_active and person == busik.target_person:
+			person["is_frozen"] = true
+			continue
+
+		person["is_frozen"] = false
+
+		var distance_squared: float = (
+			busik_position.distance_squared_to(person["position"])
+		)
+
+		var should_flee: bool = (
+			collection_active
+			and distance_squared <= flee_radius_squared
+		)
+
+		# Включаем бегство только в момент его начала
+		if should_flee and not person["is_fleeing"]:
+			person["is_fleeing"] = true
+			choose_flee_direction(person, busik_position)
+
+		elif not should_flee:
+			person["is_fleeing"] = false
+
+		if person["is_fleeing"]:
+			person["speed"] = person["original_speed"] * 2.0
+		else:
+			person["speed"] = person["original_speed"]
 
 		move_person(person, delta)
 
-		# ----------------------------------------------------
-		# Шанс стать активным
-		# ----------------------------------------------------
-
 		if not person["is_active"]:
-
-			# 0.5% в секунду независимо от FPS
 			var chance = 1.0 - pow(
 				1.0 - ACTIVE_CHANCE_PER_SECOND,
 				delta
 			)
 
 			if rng.randf() < chance:
-
 				person["is_active"] = true
 
 # ============================================================
@@ -253,6 +283,8 @@ func move_person(
 	person: Dictionary,
 	delta: float
 ) -> void:
+	if person["is_frozen"]:
+		return
 
 	var remaining_distance = (
 		person["speed"] * delta
@@ -359,12 +391,8 @@ func move_to_next_segment(
 	person: Dictionary,
 	reached_end: bool
 ) -> void:
-
-	var current_index = person["segment"]
-
-	var current_segment = sidewalk_segments[
-		current_index
-	]
+	var current_index: int = person["segment"]
+	var current_segment = sidewalk_segments[current_index]
 
 	var target_point: Vector2
 
@@ -373,90 +401,72 @@ func move_to_next_segment(
 	else:
 		target_point = current_segment["a"]
 
-
 	var possible_segments: Array[int] = []
 
-
-	# --------------------------------------------------------
-	# Ищем соседние участки
-	# --------------------------------------------------------
-
 	for i in range(sidewalk_segments.size()):
-
 		if i == current_index:
 			continue
 
 		var other = sidewalk_segments[i]
 
-
 		if other["a"].distance_to(target_point) < 1.0:
-
 			possible_segments.append(i)
-
 		elif other["b"].distance_to(target_point) < 1.0:
-
 			possible_segments.append(i)
-
-
-	# --------------------------------------------------------
-	# Если продолжения нет — разворачиваемся
-	# --------------------------------------------------------
 
 	if possible_segments.is_empty():
-
 		person["direction"] *= -1
-
 		return
 
+	var next_index: int
 
-	# --------------------------------------------------------
-	# Выбираем случайное продолжение
-	# --------------------------------------------------------
+	if person["is_fleeing"]:
+		var busik = get_parent().get_node("busik")
+		var busik_position: Vector2 = busik.global_position
 
-	var next_index = possible_segments[
-		rng.randi_range(
-			0,
-			possible_segments.size() - 1
-		)
-	]
+		var best_distance_squared := -1.0
+		var best_segments: Array[int] = []
 
+		for candidate_index in possible_segments:
+			var candidate = sidewalk_segments[candidate_index]
+			var candidate_end: Vector2
 
-	var next_segment = sidewalk_segments[
-		next_index
-	]
+			if candidate["a"].distance_to(target_point) < 1.0:
+				candidate_end = candidate["b"]
+			else:
+				candidate_end = candidate["a"]
 
+			var distance_squared: float = (
+				candidate_end.distance_squared_to(busik_position)
+			)
 
+			if distance_squared > best_distance_squared:
+				best_distance_squared = distance_squared
+				best_segments.clear()
+				best_segments.append(candidate_index)
+			elif is_equal_approx(
+				distance_squared,
+				best_distance_squared
+			):
+				best_segments.append(candidate_index)
+
+		next_index = best_segments[
+			rng.randi_range(0, best_segments.size() - 1)
+		]
+	else:
+		next_index = possible_segments[
+			rng.randi_range(0, possible_segments.size() - 1)
+		]
+
+	var next_segment = sidewalk_segments[next_index]
 	person["segment"] = next_index
 
-
-	# --------------------------------------------------------
-	# Определяем направление движения
-	# --------------------------------------------------------
-
-	if reached_end:
-
-		if next_segment["a"].distance_to(target_point) < 1.0:
-
-			person["progress"] = 0.0
-			person["direction"] = 1
-
-		else:
-
-			person["progress"] = 1.0
-			person["direction"] = -1
-
+	if next_segment["a"].distance_to(target_point) < 1.0:
+		person["progress"] = 0.0
+		person["direction"] = 1
 	else:
-
-		if next_segment["a"].distance_to(target_point) < 1.0:
-
-			person["progress"] = 0.0
-			person["direction"] = 1
-
-		else:
-
-			person["progress"] = 1.0
-			person["direction"] = -1
-
+		person["progress"] = 1.0
+		person["direction"] = -1
 
 	person["position"] = target_point
 
@@ -478,38 +488,6 @@ func update_visual_people() -> void:
 				person_position
 			)
 		)
-
-		# ====================================================
-		# ПОДБОР АКТИВНОГО ЧЕЛОВЕКА
-		# ====================================================
-
-		if person["is_active"] and distance_squared <= 50.0 * 50.0:
-
-			if get_parent().recruit_count < busik.capacity:
-
-				get_parent().add_recruit()
-
-				var new_segment_index = rng.randi_range(
-					0,
-					sidewalk_segments.size() - 1
-				)
-
-				var new_segment = sidewalk_segments[new_segment_index]
-
-				var new_progress = rng.randf()
-
-				person["segment"] = new_segment_index
-				person["progress"] = new_progress
-				person["direction"] = 1
-				person["position"] = new_segment["a"].lerp(
-					new_segment["b"],
-					new_progress
-				)
-
-				person["is_active"] = false
-
-				continue
-
 
 		# ====================================================
 		# ПОЛОЖЕНИЕ НА СВОЕЙ СТОРОНЕ ТРОТУАРА
@@ -671,4 +649,48 @@ func avoid_people_collisions() -> void:
 					person_behind["speed"] = person_ahead["speed"]
 					person_ahead["speed"] = old_speed
 
-					
+func remove_collected_person(person: Dictionary) -> void:
+	if not people.has(person):
+		return
+
+	var visual = person["visual"]
+
+	if visual != null and is_instance_valid(visual):
+		visual.queue_free()
+
+	people.erase(person)
+
+func choose_flee_direction(
+	person: Dictionary,
+	busik_position: Vector2
+) -> void:
+	var segment = sidewalk_segments[person["segment"]]
+	var point: Vector2 = person["position"]
+
+	# Проверяем оба конца текущего тротуара
+	var distance_to_a: float = point.distance_squared_to(
+		segment["a"]
+	)
+	var distance_to_b: float = point.distance_squared_to(
+		segment["b"]
+	)
+
+	var away_from_a: float = segment["a"].distance_squared_to(
+		busik_position
+	)
+	var away_from_b: float = segment["b"].distance_squared_to(
+		busik_position
+	)
+
+	# Выбираем конец, который дальше от Бусика.
+	# Учитываем и расстояние, которое нужно пробежать.
+	var score_a: float = away_from_a - distance_to_a
+	var score_b: float = away_from_b - distance_to_b
+
+	if score_a > score_b:
+		person["direction"] = -1
+	elif score_b > score_a:
+		person["direction"] = 1
+	else:
+		# Если оба варианта равноценны — случайный выбор
+		person["direction"] = [-1, 1][rng.randi_range(0, 1)]

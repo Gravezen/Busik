@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfjpenbpiwplc"
-path="res://.godot/imported/icon.svg-7579d1cdc6024968c43b7e534e96687c.ctex"
+path="res://.godot/imported/icon.svg-b615fe8154aea95807d13591054c30c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Barracks/icon.svg"
-dest_files=["res://.godot/imported/icon.svg-7579d1cdc6024968c43b7e534e96687c.ctex"]
+source_file="res://barracks/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-b615fe8154aea95807d13591054c30c5.ctex"]
 
 [params]
 

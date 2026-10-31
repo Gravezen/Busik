@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ksmry5tmbol8"
-path="res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-1bd97d7a2b82893dd1e9dbfef60dfb6b.ctex"
+path="res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-34c927d4955a1b249b5331d93a2e2b14.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Barracks/DoorKladovka_Frame_500x1200_CORRECTED.png"
-dest_files=["res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-1bd97d7a2b82893dd1e9dbfef60dfb6b.ctex"]
+source_file="res://barracks/DoorKladovka_Frame_500x1200_CORRECTED.png"
+dest_files=["res://.godot/imported/DoorKladovka_Frame_500x1200_CORRECTED.png-34c927d4955a1b249b5331d93a2e2b14.ctex"]
 
 [params]
 

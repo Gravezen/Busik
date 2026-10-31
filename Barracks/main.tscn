@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://82iulmcrd2d6"]
 
-[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://Barracks/recruter.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://clwp3x1najlqe" path="res://barracks/recruter.tscn" id="1_0xm2m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_64kv2"]
 size = Vector2(1152, 50)

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6ehgmxgxp388"
-path="res://.godot/imported/floor_wood_burgundy_small_512x341.png-fb5b61ed5395b4c88b5adec35818440e.ctex"
+path="res://.godot/imported/floor_wood_burgundy_small_512x341.png-efa571eea6fcb07513411c78836cfad1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Barracks/floor_wood_burgundy_small_512x341.png"
-dest_files=["res://.godot/imported/floor_wood_burgundy_small_512x341.png-fb5b61ed5395b4c88b5adec35818440e.ctex"]
+source_file="res://barracks/floor_wood_burgundy_small_512x341.png"
+dest_files=["res://.godot/imported/floor_wood_burgundy_small_512x341.png-efa571eea6fcb07513411c78836cfad1.ctex"]
 
 [params]
 

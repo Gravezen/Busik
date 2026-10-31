@@ -1,0 +1,291 @@
+[gd_scene format=3 uid="uid://bkbbuttcvjnhu"]
+
+[ext_resource type="Script" uid="uid://dxjc5sgcwtsex" path="res://menu/main_menu.gd" id="1_chmv6"]
+[ext_resource type="AudioStream" uid="uid://bl3jaoh2wkkml" path="res://music/Main_theme.mp3" id="2_f5okj"]
+[ext_resource type="Texture2D" uid="uid://dwnsdivsalpim" path="res://menu/backgrounds/background1.jpg" id="2_s8mfa"]
+[ext_resource type="Texture2D" uid="uid://ct6rk87cwcccq" path="res://menu/backgrounds/background2.jpg" id="3_0tw43"]
+[ext_resource type="FontFile" uid="uid://em3i23lwk043" path="res://menu/fronts/RussoOne-Regular.ttf" id="3_1x3cv"]
+[ext_resource type="FontFile" uid="uid://cs4wb7gstlh6q" path="res://menu/fronts/Oswald.ttf" id="4_jc45y"]
+[ext_resource type="Texture2D" uid="uid://cbbkpe52sg81l" path="res://menu/backgrounds/background3.jpg" id="4_youj7"]
+[ext_resource type="Shader" uid="uid://bn5vqm2fnmfdd" path="res://menu/main_menu.gdshader" id="5_youj7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1xynp"]
+shader = ExtResource("5_youj7")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc45y"]
+bg_color = Color(0.23190498, 0.27151823, 0.47677994, 0.52156866)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s8mfa"]
+bg_color = Color(0.59607846, 0.67058825, 0.95686275, 0.69803923)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tw43"]
+bg_color = Color(0.41080096, 0.5758271, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="MainMenu" type="Control" unique_id=2076577052]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chmv6")
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Control" parent="." unique_id=1636387524]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background1" type="TextureRect" parent="Background" unique_id=535200432]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_s8mfa")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background2" type="TextureRect" parent="Background" unique_id=1566816550]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0tw43")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Background3" type="TextureRect" parent="Background" unique_id=257243061]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_youj7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="ColorRect" parent="Background" unique_id=2137728565]
+material = SubResource("ShaderMaterial_1xynp")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameTitle" type="Label" parent="." unique_id=1228664483]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 75.0
+offset_right = 490.0
+offset_bottom = 175.0
+theme_override_colors/font_color = Color(0.50980395, 0.039215688, 0.047058824, 1)
+theme_override_colors/font_shadow_color = Color(0.8156863, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_1x3cv")
+theme_override_font_sizes/font_size = 76
+text = "БУСИК"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainButtons" type="VBoxContainer" parent="." unique_id=1385600090]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 225.0
+offset_right = 480.0
+offset_bottom = 575.0
+theme_override_constants/separation = 16
+
+[node name="SinglePlayerButton" type="Button" parent="MainButtons" unique_id=373477059]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "ОДИНОЧНАЯ ИГРА"
+
+[node name="MultiplayerButton" type="Button" parent="MainButtons" unique_id=1344163721]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "МНОГОПОЛЬЗОВАТЕЛЬСКАЯ ИГРА"
+
+[node name="SettingsButton" type="Button" parent="MainButtons" unique_id=1058953506]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "НАСТРОЙКИ"
+
+[node name="ExitButton" type="Button" parent="MainButtons" unique_id=2072829408]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "ВЫХОД"
+
+[node name="NewGameButton" type="Button" parent="MainButtons" unique_id=85720030]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "НОВАЯ ИГРА"
+
+[node name="LoadGameButton" type="Button" parent="MainButtons" unique_id=388281663]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "ЗАГРУЗИТЬ ИГРУ"
+
+[node name="BackButton" type="Button" parent="MainButtons" unique_id=364956386]
+custom_minimum_size = Vector2(420, 58)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_jc45y")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jc45y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_s8mfa")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0tw43")
+text = "НАЗАД"
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=339923613]
+stream = ExtResource("2_f5okj")
+
+[node name="DifficultyPage" type="Control" parent="." unique_id=298235353]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DifficultyTitle" type="Label" parent="DifficultyPage" unique_id=231946099]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 45.0
+offset_right = 976.0
+offset_bottom = 115.0
+theme_override_font_sizes/font_size = 36
+text = "ВЫБОР СЛОЖНОСТИ"
+horizontal_alignment = 1
+
+[node name="CardsContainer" type="HBoxContainer" parent="DifficultyPage" unique_id=1932752955]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 145.0
+offset_right = 1076.0
+offset_bottom = 535.0
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Difficulty1Card" type="PanelContainer" parent="DifficultyPage/CardsContainer" unique_id=71849816]
+custom_minimum_size = Vector2(320, 380)
+layout_mode = 2
+
+[node name="CardContent" type="VBoxContainer" parent="DifficultyPage/CardsContainer/Difficulty1Card" unique_id=203828349]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="DifficultyPage/CardsContainer/Difficulty1Card/CardContent" unique_id=314386165]
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+stretch_mode = 6
+
+[node name="Description" type="Label" parent="DifficultyPage/CardsContainer/Difficulty1Card/CardContent" unique_id=335117338]
+layout_mode = 2
+text = "Первая карточка: Первый режим сложности. Описание правил добавим позже.
+
+"
+autowrap_mode = 3
+
+[node name="SelectButton" type="Button" parent="DifficultyPage/CardsContainer/Difficulty1Card/CardContent" unique_id=34986035]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+text = "СЛОЖНОСТЬ — 1"
+
+[node name="Difficulty2Card" type="PanelContainer" parent="DifficultyPage/CardsContainer" unique_id=1525595002]
+custom_minimum_size = Vector2(320, 380)
+layout_mode = 2
+
+[node name="CardContent" type="VBoxContainer" parent="DifficultyPage/CardsContainer/Difficulty2Card" unique_id=2137983341]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="DifficultyPage/CardsContainer/Difficulty2Card/CardContent" unique_id=266634009]
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+stretch_mode = 6
+
+[node name="Description" type="Label" parent="DifficultyPage/CardsContainer/Difficulty2Card/CardContent" unique_id=1103016761]
+layout_mode = 2
+text = "Вторая карточка: Второй режим сложности. Описание правил добавим позже.
+
+"
+autowrap_mode = 3
+
+[node name="SelectButton" type="Button" parent="DifficultyPage/CardsContainer/Difficulty2Card/CardContent" unique_id=1926095853]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+text = "СЛОЖНОСТЬ — 2"
+
+[node name="Difficulty3Card" type="PanelContainer" parent="DifficultyPage/CardsContainer" unique_id=1083471349]
+custom_minimum_size = Vector2(320, 380)
+layout_mode = 2
+
+[node name="CardContent" type="VBoxContainer" parent="DifficultyPage/CardsContainer/Difficulty3Card" unique_id=2131810762]
+layout_mode = 2
+
+[node name="Image" type="TextureRect" parent="DifficultyPage/CardsContainer/Difficulty3Card/CardContent" unique_id=299517950]
+custom_minimum_size = Vector2(300, 180)
+layout_mode = 2
+stretch_mode = 6
+
+[node name="Description" type="Label" parent="DifficultyPage/CardsContainer/Difficulty3Card/CardContent" unique_id=1832517562]
+layout_mode = 2
+text = "Третья карточка: Третий режим сложности. Описание правил добавим позже.
+
+"
+autowrap_mode = 3
+
+[node name="SelectButton" type="Button" parent="DifficultyPage/CardsContainer/Difficulty3Card/CardContent" unique_id=690102900]
+custom_minimum_size = Vector2(300, 55)
+layout_mode = 2
+text = "СЛОЖНОСТЬ — 3"
+
+[node name="BackButton" type="Button" parent="DifficultyPage" unique_id=1816807277]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 542.0
+offset_right = 668.0
+offset_bottom = 597.0
+text = "НАЗАД"

@@ -1,17 +1,35 @@
+
 extends Node2D
 
 
-const MAP_SIZE := 10000
+const MAP_SIZE := 15000
 
 const ROAD_WIDTH := 240
 const SIDEWALK_WIDTH := 70
 const ROAD_HALF := 120
 
-const VERTICAL_MIN_DISTANCE := 800
-const VERTICAL_MAX_DISTANCE := 1500
+const ASPHALT_TEXTURE: Texture2D = preload("res://textures/asphalt_texture.png")
+const SIDEWALK_TEXTURE: Texture2D = preload("res://textures/sidewalk_texture.png")
 
-const HORIZONTAL_MIN_DISTANCE := 500
-const HORIZONTAL_MAX_DISTANCE := 1100
+const CROSSWALK_COLOR := Color(0.85, 0.85, 0.82)
+const CROSSWALK_STRIPE_WIDTH := 12.0
+const CROSSWALK_STRIPE_GAP := 10.0
+const CROSSWALK_DEPTH := 65.0
+const CROSSWALK_OFFSET := 165.0
+
+const ROAD_COLOR := Color(0.15, 0.15, 0.15)
+const SIDEWALK_COLOR := Color(0.45, 0.45, 0.45)
+const LANE_MARK_COLOR := Color(0.9, 0.82, 0.55)
+
+const LANE_MARK_LENGTH := 36.0
+const LANE_MARK_GAP := 30.0
+const LANE_MARK_WIDTH := 5.0
+
+const VERTICAL_MIN_DISTANCE := 1000
+const VERTICAL_MAX_DISTANCE := 1700
+
+const HORIZONTAL_MIN_DISTANCE := 800
+const HORIZONTAL_MAX_DISTANCE := 1300
 
 const T_JUNCTION_CHANCE := 0.35
 
@@ -29,26 +47,45 @@ var closed_edges: Dictionary = {}
 
 
 func _ready() -> void:
-
 	rng.randomize()
 
 	generate_road_positions()
 	generate_junctions()
 	generate_roads()
+	generate_crosswalks()
+	generate_sidewalk_collisions()
+
+
+# ==========================================================
+# СОЗДАНИЕ ТЕКСТУРНЫХ ПРЯМОУГОЛЬНИКОВ
+# ==========================================================
+
+func _add_textured_rect(
+	rect_position: Vector2,
+	rect_size: Vector2,
+	texture: Texture2D
+) -> void:
+	var rect := TextureRect.new()
+	rect.position = rect_position
+	rect.size = rect_size
+	rect.texture = texture
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_TILE
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rect)
+
 
 # ==========================================================
 # ПОЗИЦИИ ДОРОГ
 # ==========================================================
 
 func generate_road_positions() -> void:
-
 	vertical_roads.clear()
 	horizontal_roads.clear()
 
 	var road_position := 700
 
 	while road_position < MAP_SIZE - 500:
-
 		vertical_roads.append(road_position)
 
 		road_position += rng.randi_range(
@@ -56,11 +93,9 @@ func generate_road_positions() -> void:
 			VERTICAL_MAX_DISTANCE
 		)
 
-
 	road_position = 700
 
 	while road_position < MAP_SIZE - 500:
-
 		horizontal_roads.append(road_position)
 
 		road_position += rng.randi_range(
@@ -74,39 +109,19 @@ func generate_road_positions() -> void:
 # ==========================================================
 
 func generate_junctions() -> void:
-
 	closed_edges.clear()
 
 	for x_index in range(1, vertical_roads.size() - 1):
-
 		for y_index in range(1, horizontal_roads.size() - 1):
-
 			if rng.randf() > T_JUNCTION_CHANCE:
 				continue
 
-			var directions := [
-				0,
-				1,
-				2,
-				3
-			]
-
+			var directions := [0, 1, 2, 3]
 			directions.shuffle()
 
 			for direction in directions:
-
-				if can_close_edge(
-					x_index,
-					y_index,
-					direction
-				):
-
-					close_edge(
-						x_index,
-						y_index,
-						direction
-					)
-
+				if can_close_edge(x_index, y_index, direction):
+					close_edge(x_index, y_index, direction)
 					break
 
 
@@ -119,30 +134,20 @@ func can_close_edge(
 	y_index: int,
 	direction: int
 ) -> bool:
-
 	var other_x := x_index
 	var other_y := y_index
 
-
 	match direction:
-
 		0:
 			other_y -= 1
-
 		1:
 			other_x += 1
-
 		2:
 			other_y += 1
-
 		3:
 			other_x -= 1
 
-
-	if other_x < 0:
-		return false
-
-	if other_y < 0:
+	if other_x < 0 or other_y < 0:
 		return false
 
 	if other_x >= vertical_roads.size():
@@ -151,26 +156,15 @@ func can_close_edge(
 	if other_y >= horizontal_roads.size():
 		return false
 
-
-	var current_degree := get_junction_degree(
-		x_index,
-		y_index
-	)
-
-	var other_degree := get_junction_degree(
-		other_x,
-		other_y
-	)
-
+	var current_degree := get_junction_degree(x_index, y_index)
+	var other_degree := get_junction_degree(other_x, other_y)
 
 	# Не создаём тупик.
-
 	if current_degree <= 2:
 		return false
 
 	if other_degree <= 2:
 		return false
-
 
 	return true
 
@@ -183,41 +177,19 @@ func get_junction_degree(
 	x_index: int,
 	y_index: int
 ) -> int:
-
 	var degree := 4
 
-
-	if is_edge_closed(
-		x_index,
-		y_index,
-		0
-	):
+	if is_edge_closed(x_index, y_index, 0):
 		degree -= 1
 
-
-	if is_edge_closed(
-		x_index,
-		y_index,
-		1
-	):
+	if is_edge_closed(x_index, y_index, 1):
 		degree -= 1
 
-
-	if is_edge_closed(
-		x_index,
-		y_index,
-		2
-	):
+	if is_edge_closed(x_index, y_index, 2):
 		degree -= 1
 
-
-	if is_edge_closed(
-		x_index,
-		y_index,
-		3
-	):
+	if is_edge_closed(x_index, y_index, 3):
 		degree -= 1
-
 
 	return degree
 
@@ -231,9 +203,7 @@ func close_edge(
 	y_index: int,
 	direction: int
 ) -> void:
-
 	var key := str(x_index) + "_" + str(y_index)
-
 	closed_edges[key] = direction
 
 
@@ -246,7 +216,6 @@ func is_edge_closed(
 	y_index: int,
 	direction: int
 ) -> bool:
-
 	var key := str(x_index) + "_" + str(y_index)
 
 	if not closed_edges.has(key):
@@ -260,7 +229,6 @@ func is_edge_closed(
 # ==========================================================
 
 func generate_roads() -> void:
-
 	generate_sidewalks()
 	generate_road_segments()
 
@@ -270,314 +238,169 @@ func generate_roads() -> void:
 # ==========================================================
 
 func generate_sidewalks() -> void:
-
-	# ------------------------------------------------------
-	# ГОРИЗОНТАЛЬНЫЕ
-	# ------------------------------------------------------
-
+	# Горизонтальные тротуары.
 	for y_index in range(horizontal_roads.size()):
+		var y: float = horizontal_roads[y_index]
 
-		var y := horizontal_roads[y_index]
+		for x_index in range(vertical_roads.size() - 1):
+			var x1: float = vertical_roads[x_index]
+			var x2: float = vertical_roads[x_index + 1]
 
-		for x_index in range(
-			vertical_roads.size() - 1
-		):
-
-			var x1 := vertical_roads[x_index]
-			var x2 := vertical_roads[x_index + 1]
-
-
-			if is_edge_closed(
-				x_index,
-				y_index,
-				1
-			):
+			if is_edge_closed(x_index, y_index, 1):
 				continue
 
-
-			if is_edge_closed(
-				x_index + 1,
-				y_index,
-				3
-			):
+			if is_edge_closed(x_index + 1, y_index, 3):
 				continue
 
+			var length: float = x2 - x1
 
-			var length := x2 - x1
-
-
-			var sidewalk_top := ColorRect.new()
-
-			sidewalk_top.position = Vector2(
-				x1,
-				y - ROAD_HALF - SIDEWALK_WIDTH
+			_add_textured_rect(
+				Vector2(x1, y - ROAD_HALF - SIDEWALK_WIDTH),
+				Vector2(length, SIDEWALK_WIDTH),
+				SIDEWALK_TEXTURE
 			)
 
-			sidewalk_top.size = Vector2(
-				length,
-				SIDEWALK_WIDTH
+			_add_textured_rect(
+				Vector2(x1, y + ROAD_HALF),
+				Vector2(length, SIDEWALK_WIDTH),
+				SIDEWALK_TEXTURE
 			)
 
-			sidewalk_top.color = Color(
-				0.45,
-				0.45,
-				0.45
-			)
-
-			add_child(sidewalk_top)
-
-
-			var sidewalk_bottom := ColorRect.new()
-
-			sidewalk_bottom.position = Vector2(
-				x1,
-				y + ROAD_HALF
-			)
-
-			sidewalk_bottom.size = Vector2(
-				length,
-				SIDEWALK_WIDTH
-			)
-
-			sidewalk_bottom.color = Color(
-				0.45,
-				0.45,
-				0.45
-			)
-
-			add_child(sidewalk_bottom)
-
-
-	# ------------------------------------------------------
-	# ВЕРТИКАЛЬНЫЕ
-	# ------------------------------------------------------
-
+	# Вертикальные тротуары.
 	for x_index in range(vertical_roads.size()):
+		var x: float = vertical_roads[x_index]
 
-		var x := vertical_roads[x_index]
+		for y_index in range(horizontal_roads.size() - 1):
+			var y1: float = horizontal_roads[y_index]
+			var y2: float = horizontal_roads[y_index + 1]
 
-		for y_index in range(
-			horizontal_roads.size() - 1
-		):
-
-			var y1 := horizontal_roads[y_index]
-			var y2 := horizontal_roads[y_index + 1]
-
-
-			if is_edge_closed(
-				x_index,
-				y_index,
-				2
-			):
+			if is_edge_closed(x_index, y_index, 2):
 				continue
 
-
-			if is_edge_closed(
-				x_index,
-				y_index + 1,
-				0
-			):
+			if is_edge_closed(x_index, y_index + 1, 0):
 				continue
 
+			var length: float = y2 - y1
 
-			var length := y2 - y1
-
-
-			var sidewalk_left := ColorRect.new()
-
-			sidewalk_left.position = Vector2(
-				x - ROAD_HALF - SIDEWALK_WIDTH,
-				y1
+			_add_textured_rect(
+				Vector2(x - ROAD_HALF - SIDEWALK_WIDTH, y1),
+				Vector2(SIDEWALK_WIDTH, length),
+				SIDEWALK_TEXTURE
 			)
 
-			sidewalk_left.size = Vector2(
-				SIDEWALK_WIDTH,
-				length
+			_add_textured_rect(
+				Vector2(x + ROAD_HALF, y1),
+				Vector2(SIDEWALK_WIDTH, length),
+				SIDEWALK_TEXTURE
 			)
 
-			sidewalk_left.color = Color(
-				0.45,
-				0.45,
-				0.45
-			)
-
-			add_child(sidewalk_left)
-
-
-			var sidewalk_right := ColorRect.new()
-
-			sidewalk_right.position = Vector2(
-				x + ROAD_HALF,
-				y1
-			)
-
-			sidewalk_right.size = Vector2(
-				SIDEWALK_WIDTH,
-				length
-			)
-
-			sidewalk_right.color = Color(
-				0.45,
-				0.45,
-				0.45
-			)
-
-			add_child(sidewalk_right)
-	
 	generate_junction_sidewalks()
 	generate_outer_sidewalks()
 
+
 # ==========================================================
-# ДОРОГИ
+# ДОРОЖНОЕ ПОЛОТНО И ЦЕНТРАЛЬНАЯ РАЗМЕТКА
 # ==========================================================
 
 func generate_road_segments() -> void:
-
-    # --------------------------------------------------------
-    # Горизонтальные дороги
-    # --------------------------------------------------------
-
+	# Горизонтальные дороги.
 	for y_index in range(horizontal_roads.size()):
+		var y: float = horizontal_roads[y_index]
 
-		var y := horizontal_roads[y_index]
+		for x_index in range(vertical_roads.size() - 1):
+			var x1: float = vertical_roads[x_index]
+			var x2: float = vertical_roads[x_index + 1]
 
-		for x_index in range(
-            vertical_roads.size() - 1
-        ):
-
-			var x1 := vertical_roads[x_index]
-			var x2 := vertical_roads[x_index + 1]
-
-			if is_edge_closed(
-                x_index,
-                y_index,
-                1
-            ):
+			if is_edge_closed(x_index, y_index, 1):
 				continue
 
-			if is_edge_closed(
-                x_index + 1,
-                y_index,
-                3
-            ):
+			if is_edge_closed(x_index + 1, y_index, 3):
 				continue
 
-			var road := ColorRect.new()
+			_add_textured_rect(
+				Vector2(x1, y - ROAD_HALF),
+				Vector2(x2 - x1, ROAD_WIDTH),
+				ASPHALT_TEXTURE
+			)
 
-			road.position = Vector2(
-                x1,
-                y - ROAD_HALF
-            )
+			# Центральная линия заканчивается перед переходами.
+			var mark_x: float = x1 + CROSSWALK_OFFSET + CROSSWALK_DEPTH
 
-			road.size = Vector2(
-                x2 - x1,
-                ROAD_WIDTH
-            )
+			while mark_x + LANE_MARK_LENGTH < x2 - CROSSWALK_OFFSET - CROSSWALK_DEPTH:
+				var mark := ColorRect.new()
+				mark.position = Vector2(
+					mark_x,
+					y - LANE_MARK_WIDTH / 2.0
+				)
+				mark.size = Vector2(
+					LANE_MARK_LENGTH,
+					LANE_MARK_WIDTH
+				)
+				mark.color = LANE_MARK_COLOR
+				mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				add_child(mark)
 
-			road.color = Color(
-                0.15,
-                0.15,
-                0.15
-            )
+				mark_x += LANE_MARK_LENGTH + LANE_MARK_GAP
 
-			add_child(road)
+	# Вертикальные дороги.
+	for x_index in range(vertical_roads.size()):
+		var x: float = vertical_roads[x_index]
 
+		for y_index in range(horizontal_roads.size() - 1):
+			var y1: float = horizontal_roads[y_index]
+			var y2: float = horizontal_roads[y_index + 1]
 
-    # --------------------------------------------------------
-    # Вертикальные дороги
-    # --------------------------------------------------------
-
-	for x_index in range(
-        vertical_roads.size()
-    ):
-
-		var x := vertical_roads[x_index]
-
-		for y_index in range(
-            horizontal_roads.size() - 1
-        ):
-
-			var y1 := horizontal_roads[y_index]
-			var y2 := horizontal_roads[y_index + 1]
-
-			if is_edge_closed(
-                x_index,
-                y_index,
-                2
-            ):
+			if is_edge_closed(x_index, y_index, 2):
 				continue
 
-			if is_edge_closed(
-                x_index,
-                y_index + 1,
-                0
-            ):
+			if is_edge_closed(x_index, y_index + 1, 0):
 				continue
 
-			var road := ColorRect.new()
+			_add_textured_rect(
+				Vector2(x - ROAD_HALF, y1),
+				Vector2(ROAD_WIDTH, y2 - y1),
+				ASPHALT_TEXTURE
+			)
 
-			road.position = Vector2(
-                x - ROAD_HALF,
-                y1
-            )
+			# Центральная линия заканчивается перед переходами.
+			var mark_y: float = y1 + CROSSWALK_OFFSET + CROSSWALK_DEPTH
 
-			road.size = Vector2(
-                ROAD_WIDTH,
-                y2 - y1
-            )
+			while mark_y + LANE_MARK_LENGTH < y2 - CROSSWALK_OFFSET - CROSSWALK_DEPTH:
+				var mark := ColorRect.new()
+				mark.position = Vector2(
+					x - LANE_MARK_WIDTH / 2.0,
+					mark_y
+				)
+				mark.size = Vector2(
+					LANE_MARK_WIDTH,
+					LANE_MARK_LENGTH
+				)
+				mark.color = LANE_MARK_COLOR
+				mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				add_child(mark)
 
-			road.color = Color(
-                0.15,
-                0.15,
-                0.15
-            )
+				mark_y += LANE_MARK_LENGTH + LANE_MARK_GAP
 
-			add_child(road)
-
-
-    # --------------------------------------------------------
-    # ДОБАВЛЯЕМ ЦЕНТРЫ ПЕРЕКРЁСТКОВ
-    #
-    # Это исправляет ситуацию с 2–3 закрытыми направлениями.
-    # Центр узла всегда остаётся дорогой.
-    # --------------------------------------------------------
-
-	for x_index in range(
-        vertical_roads.size()
-    ):
-
-		for y_index in range(
-            horizontal_roads.size()
-        ):
-
-			var x := vertical_roads[x_index]
-			var y := horizontal_roads[y_index]
-
-			var road_center := ColorRect.new()
-
-			road_center.position = Vector2(
-                x - ROAD_HALF,
-                y - ROAD_HALF
-            )
-
-			road_center.size = Vector2(
-                ROAD_WIDTH,
-                ROAD_WIDTH
-            )
-
-			road_center.color = Color(
-                0.15,
-                0.15,
-                0.15
-            )
-
-			add_child(road_center)
-
-func generate_junction_sidewalks() -> void:
-
+	# Центры перекрёстков всегда остаются дорогой.
 	for x_index in range(vertical_roads.size()):
 		for y_index in range(horizontal_roads.size()):
+			var x: float = vertical_roads[x_index]
+			var y: float = horizontal_roads[y_index]
 
+			_add_textured_rect(
+				Vector2(x - ROAD_HALF, y - ROAD_HALF),
+				Vector2(ROAD_WIDTH, ROAD_WIDTH),
+				ASPHALT_TEXTURE
+			)
+
+
+# ==========================================================
+# ТРОТУАРЫ НА ПЕРЕКРЁСТКАХ
+# ==========================================================
+
+func generate_junction_sidewalks() -> void:
+	for x_index in range(vertical_roads.size()):
+		for y_index in range(horizontal_roads.size()):
 			var x: float = vertical_roads[x_index]
 			var y: float = horizontal_roads[y_index]
 
@@ -598,25 +421,44 @@ func generate_junction_sidewalks() -> void:
 			if x_index > 0:
 				left_closed = left_closed or is_edge_closed(x_index - 1, y_index, 1)
 
-			var closed_count: int = int(top_closed) + int(right_closed) + int(bottom_closed) + int(left_closed)
+			var closed_count: int = (
+				int(top_closed)
+				+ int(right_closed)
+				+ int(bottom_closed)
+				+ int(left_closed)
+			)
 
 			if closed_count >= 2:
-
 				if top_closed:
 					_add_sidewalk(
-						Vector2(x - ROAD_HALF - SIDEWALK_WIDTH, y - ROAD_HALF - SIDEWALK_WIDTH),
-						Vector2(ROAD_WIDTH + SIDEWALK_WIDTH * 2, SIDEWALK_WIDTH)
+						Vector2(
+							x - ROAD_HALF - SIDEWALK_WIDTH,
+							y - ROAD_HALF - SIDEWALK_WIDTH
+						),
+						Vector2(
+							ROAD_WIDTH + SIDEWALK_WIDTH * 2,
+							SIDEWALK_WIDTH
+						)
 					)
 
 				if bottom_closed:
 					_add_sidewalk(
-						Vector2(x - ROAD_HALF - SIDEWALK_WIDTH, y + ROAD_HALF),
-						Vector2(ROAD_WIDTH + SIDEWALK_WIDTH * 2, SIDEWALK_WIDTH)
+						Vector2(
+							x - ROAD_HALF - SIDEWALK_WIDTH,
+							y + ROAD_HALF
+						),
+						Vector2(
+							ROAD_WIDTH + SIDEWALK_WIDTH * 2,
+							SIDEWALK_WIDTH
+						)
 					)
 
 				if left_closed:
 					_add_sidewalk(
-						Vector2(x - ROAD_HALF - SIDEWALK_WIDTH, y - ROAD_HALF),
+						Vector2(
+							x - ROAD_HALF - SIDEWALK_WIDTH,
+							y - ROAD_HALF
+						),
 						Vector2(SIDEWALK_WIDTH, ROAD_WIDTH)
 					)
 
@@ -631,38 +473,272 @@ func _add_sidewalk(
 	sidewalk_position: Vector2,
 	sidewalk_size: Vector2
 ) -> void:
+	_add_textured_rect(
+		sidewalk_position,
+		sidewalk_size,
+		SIDEWALK_TEXTURE
+	)
 
-	var sidewalk := ColorRect.new()
-	sidewalk.position = sidewalk_position
-	sidewalk.size = sidewalk_size
-	sidewalk.color = Color(0.45, 0.45, 0.45)
-	add_child(sidewalk)
+
+# ==========================================================
+# ВНЕШНИЕ ТРОТУАРЫ
+# ==========================================================
 
 func generate_outer_sidewalks() -> void:
+	if vertical_roads.is_empty() or horizontal_roads.is_empty():
+		return
 
 	var first_x: float = vertical_roads[0]
 	var last_x: float = vertical_roads[-1]
 	var first_y: float = horizontal_roads[0]
 	var last_y: float = horizontal_roads[-1]
 
-	# Продлеваем тротуары у верхнего и нижнего края сетки.
+	# Верхний край.
 	_add_sidewalk(
-		Vector2(first_x - ROAD_HALF - SIDEWALK_WIDTH, first_y - ROAD_HALF - SIDEWALK_WIDTH),
-		Vector2(last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2, SIDEWALK_WIDTH)
+		Vector2(
+			first_x - ROAD_HALF - SIDEWALK_WIDTH,
+			first_y - ROAD_HALF - SIDEWALK_WIDTH
+		),
+		Vector2(
+			last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2,
+			SIDEWALK_WIDTH
+		)
 	)
 
+	# Нижний край.
 	_add_sidewalk(
-		Vector2(first_x - ROAD_HALF - SIDEWALK_WIDTH, last_y + ROAD_HALF),
-		Vector2(last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2, SIDEWALK_WIDTH)
+		Vector2(
+			first_x - ROAD_HALF - SIDEWALK_WIDTH,
+			last_y + ROAD_HALF
+		),
+		Vector2(
+			last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2,
+			SIDEWALK_WIDTH
+		)
 	)
 
-	# Продлеваем тротуары у левого и правого края сетки.
+	# Левый край.
 	_add_sidewalk(
-		Vector2(first_x - ROAD_HALF - SIDEWALK_WIDTH, first_y - ROAD_HALF - SIDEWALK_WIDTH),
-		Vector2(SIDEWALK_WIDTH, last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2)
+		Vector2(
+			first_x - ROAD_HALF - SIDEWALK_WIDTH,
+			first_y - ROAD_HALF - SIDEWALK_WIDTH
+		),
+		Vector2(
+			SIDEWALK_WIDTH,
+			last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2
+		)
 	)
 
+	# Правый край.
 	_add_sidewalk(
-		Vector2(last_x + ROAD_HALF, first_y - ROAD_HALF - SIDEWALK_WIDTH),
-		Vector2(SIDEWALK_WIDTH, last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2)
+		Vector2(
+			last_x + ROAD_HALF,
+			first_y - ROAD_HALF - SIDEWALK_WIDTH
+		),
+		Vector2(
+			SIDEWALK_WIDTH,
+			last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2
+		)
 	)
+
+
+# ==========================================================
+# КОЛЛИЗИИ ВНЕШНИХ ГРАНИЦ
+# ==========================================================
+
+func generate_sidewalk_collisions() -> void:
+	if vertical_roads.is_empty() or horizontal_roads.is_empty():
+		return
+
+	var obstacles := StaticBody2D.new()
+	obstacles.name = "SidewalkCollisions"
+	add_child(obstacles)
+
+	var first_x: float = vertical_roads[0]
+	var last_x: float = vertical_roads[-1]
+	var first_y: float = horizontal_roads[0]
+	var last_y: float = horizontal_roads[-1]
+
+	var wall_width := 10.0
+
+	# Верхняя граница.
+	_add_wall(
+		obstacles,
+		Vector2(
+			(first_x + last_x) / 2.0,
+			first_y - ROAD_HALF - SIDEWALK_WIDTH - wall_width / 2.0
+		),
+		Vector2(
+			last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2.0,
+			wall_width
+		)
+	)
+
+	# Нижняя граница.
+	_add_wall(
+		obstacles,
+		Vector2(
+			(first_x + last_x) / 2.0,
+			last_y + ROAD_HALF + SIDEWALK_WIDTH + wall_width / 2.0
+		),
+		Vector2(
+			last_x - first_x + ROAD_WIDTH + SIDEWALK_WIDTH * 2.0,
+			wall_width
+		)
+	)
+
+	# Левая граница.
+	_add_wall(
+		obstacles,
+		Vector2(
+			first_x - ROAD_HALF - SIDEWALK_WIDTH - wall_width / 2.0,
+			(first_y + last_y) / 2.0
+		),
+		Vector2(
+			wall_width,
+			last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2.0
+		)
+	)
+
+	# Правая граница.
+	_add_wall(
+		obstacles,
+		Vector2(
+			last_x + ROAD_HALF + SIDEWALK_WIDTH + wall_width / 2.0,
+			(first_y + last_y) / 2.0
+		),
+		Vector2(
+			wall_width,
+			last_y - first_y + ROAD_WIDTH + SIDEWALK_WIDTH * 2.0
+		)
+	)
+
+
+func _add_wall(
+	parent_node: Node2D,
+	wall_position: Vector2,
+	wall_size: Vector2
+) -> void:
+	var wall := StaticBody2D.new()
+	var collision := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+
+	rectangle.size = wall_size
+	collision.shape = rectangle
+	wall.position = wall_position
+	wall.add_child(collision)
+	parent_node.add_child(wall)
+
+
+# ==========================================================
+# ПЕШЕХОДНЫЕ ПЕРЕХОДЫ
+# ==========================================================
+
+func generate_crosswalks() -> void:
+	for x_index in range(vertical_roads.size()):
+		for y_index in range(horizontal_roads.size()):
+			var x: float = vertical_roads[x_index]
+			var y: float = horizontal_roads[y_index]
+
+			var top_closed: bool = is_edge_closed(x_index, y_index, 0)
+			var right_closed: bool = is_edge_closed(x_index, y_index, 1)
+			var bottom_closed: bool = is_edge_closed(x_index, y_index, 2)
+			var left_closed: bool = is_edge_closed(x_index, y_index, 3)
+
+			# Учитываем закрытие со стороны соседнего перекрёстка.
+			if y_index > 0:
+				top_closed = top_closed or is_edge_closed(x_index, y_index - 1, 2)
+
+			if x_index < vertical_roads.size() - 1:
+				right_closed = right_closed or is_edge_closed(x_index + 1, y_index, 3)
+
+			if y_index < horizontal_roads.size() - 1:
+				bottom_closed = bottom_closed or is_edge_closed(x_index, y_index + 1, 0)
+
+			if x_index > 0:
+				left_closed = left_closed or is_edge_closed(x_index - 1, y_index, 1)
+
+			# Сверху: только если есть продолжение дороги.
+			if y_index > 0 and not top_closed:
+				_add_crosswalk(
+					Vector2(
+						x - ROAD_HALF + 15.0,
+						y - CROSSWALK_OFFSET - CROSSWALK_DEPTH
+					),
+					Vector2(
+						ROAD_WIDTH - 30.0,
+						CROSSWALK_DEPTH
+					)
+				)
+
+			# Справа.
+			if x_index < vertical_roads.size() - 1 and not right_closed:
+				_add_crosswalk(
+					Vector2(
+						x + CROSSWALK_OFFSET,
+						y - ROAD_HALF + 15.0
+					),
+					Vector2(
+						CROSSWALK_DEPTH,
+						ROAD_WIDTH - 30.0
+					)
+				)
+
+			# Снизу.
+			if y_index < horizontal_roads.size() - 1 and not bottom_closed:
+				_add_crosswalk(
+					Vector2(
+						x - ROAD_HALF + 15.0,
+						y + CROSSWALK_OFFSET
+					),
+					Vector2(
+						ROAD_WIDTH - 30.0,
+						CROSSWALK_DEPTH
+					)
+				)
+
+			# Слева.
+			if x_index > 0 and not left_closed:
+				_add_crosswalk(
+					Vector2(
+						x - CROSSWALK_OFFSET - CROSSWALK_DEPTH,
+						y - ROAD_HALF + 15.0
+					),
+					Vector2(
+						CROSSWALK_DEPTH,
+						ROAD_WIDTH - 30.0
+					)
+				)
+
+
+func _add_crosswalk(
+	crosswalk_position: Vector2,
+	crosswalk_size: Vector2
+) -> void:
+	var stripe_length: float = CROSSWALK_STRIPE_WIDTH
+	var stripe_step: float = CROSSWALK_STRIPE_WIDTH + CROSSWALK_STRIPE_GAP
+
+	if crosswalk_size.x > crosswalk_size.y:
+		var stripe_x: float = crosswalk_position.x
+
+		while stripe_x + stripe_length <= crosswalk_position.x + crosswalk_size.x:
+			var stripe := ColorRect.new()
+			stripe.position = Vector2(stripe_x, crosswalk_position.y)
+			stripe.size = Vector2(stripe_length, crosswalk_size.y)
+			stripe.color = CROSSWALK_COLOR
+			stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(stripe)
+
+			stripe_x += stripe_step
+	else:
+		var stripe_y: float = crosswalk_position.y
+
+		while stripe_y + stripe_length <= crosswalk_position.y + crosswalk_size.y:
+			var stripe := ColorRect.new()
+			stripe.position = Vector2(crosswalk_position.x, stripe_y)
+			stripe.size = Vector2(crosswalk_size.x, stripe_length)
+			stripe.color = CROSSWALK_COLOR
+			stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(stripe)
+
+			stripe_y += stripe_step

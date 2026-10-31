@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cmhmh04mkcden" path="res://busik.gd" id="1_8ywwc"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iw27f"]
-bg_color = Color(1, 0.20392157, 0.09411765, 1)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ao5ah"]
+load_path = "res://.godot/imported/Busik_up.png-62a5a9aa31e3c866a04ba8e3c2034aae.ctex"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
 size = Vector2(60, 100)
@@ -11,12 +11,10 @@ size = Vector2(60, 100)
 [node name="Busik" type="CharacterBody2D" unique_id=1669919423]
 script = ExtResource("1_8ywwc")
 
-[node name="Panel" type="Panel" parent="." unique_id=1119950555]
-offset_left = -30.0
-offset_top = -50.0
-offset_right = 30.0
-offset_bottom = 50.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_iw27f")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=710366155]
+position = Vector2(1.66893e-06, -1.0000014)
+scale = Vector2(0.24561402, 0.21588595)
+texture = SubResource("CompressedTexture2D_ao5ah")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2135693246]
 

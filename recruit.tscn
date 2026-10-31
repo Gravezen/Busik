@@ -20,6 +20,6 @@ shape = SubResource("RectangleShape2D_1xynp")
 [node name="ActiveArrow" type="Polygon2D" parent="." unique_id=1766006526]
 visible = false
 color = Color(0.25581193, 0.6939847, 0.3108701, 1)
-polygon = PackedVector2Array(-8, -30, 8, -30, 0, -20)
+polygon = PackedVector2Array(-8, -35, 8, -35, 0, -25)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

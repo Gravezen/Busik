@@ -4,46 +4,40 @@
 [ext_resource type="PackedScene" uid="uid://cqmmmo1tqan00" path="res://busik.tscn" id="1_gfjgm"]
 [ext_resource type="PackedScene" uid="uid://c2oeqyptabg1f" path="res://recruit.tscn" id="2_3h1ab"]
 [ext_resource type="Script" uid="uid://dtmek4hw2kifv" path="res://minimap.gd" id="3_71pa8"]
+[ext_resource type="AudioStream" uid="uid://coyjh2qq415hg" path="res://music/MapLevel1.wav" id="4_gqbix"]
 [ext_resource type="PackedScene" uid="uid://c7tpqqes6no61" path="res://base.tscn" id="4_p5pve"]
-[ext_resource type="AudioStream" uid="uid://cuy4twc4jts3y" path="res://Music/busik_industrial_metal_v2.wav" id="5_urblq"]
 [ext_resource type="Script" uid="uid://cvqu8as8b5mwa" path="res://road_generator.gd" id="6_iw27f"]
 [ext_resource type="Script" uid="uid://crw37ucdhaxw2" path="res://people_manager.gd" id="8_05x41"]
+[ext_resource type="PackedScene" uid="uid://bwwcpg0pr4axi" path="res://garage.tscn" id="9_gqbix"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1xynp"]
-size = Vector2(10000, 20)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05x41"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16078432, 0.1764706, 0.19607843, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_y35xu"]
-size = Vector2(20, 10000)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gqbix"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.44705883, 0.8784314, 0.41568628, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
 
 [node name="Map" type="Node2D" unique_id=1648936875]
+position = Vector2(0, -1)
 script = ExtResource("1_3vi7k")
 recruit_scene = ExtResource("2_3h1ab")
-
-[node name="Border" type="Node2D" parent="." unique_id=1504952931]
-
-[node name="Top" type="StaticBody2D" parent="Border" unique_id=1670693922]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Top" unique_id=283731160]
-position = Vector2(5000, -10)
-shape = SubResource("RectangleShape2D_1xynp")
-
-[node name="bottom" type="StaticBody2D" parent="Border" unique_id=1004407894]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/bottom" unique_id=1280161140]
-position = Vector2(5000, 10010)
-shape = SubResource("RectangleShape2D_1xynp")
-
-[node name="Left" type="StaticBody2D" parent="Border" unique_id=2053600663]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Left" unique_id=2053365063]
-position = Vector2(-10, 5000)
-shape = SubResource("RectangleShape2D_y35xu")
-
-[node name="Right" type="StaticBody2D" parent="Border" unique_id=1114245411]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Border/Right" unique_id=631884516]
-position = Vector2(10010, 5000)
-shape = SubResource("RectangleShape2D_y35xu")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=711795597]
 
@@ -85,9 +79,10 @@ offset_bottom = 220.0
 script = ExtResource("3_71pa8")
 
 [node name="map music" type="AudioStreamPlayer2D" parent="." unique_id=1584352361]
-stream = ExtResource("5_urblq")
+stream = ExtResource("4_gqbix")
+volume_db = 5.0
 autoplay = true
-max_distance = 20000.0
+max_distance = 30000.0
 
 [node name="Roads" type="Node2D" parent="." unique_id=2095854000]
 script = ExtResource("6_iw27f")
@@ -101,5 +96,37 @@ position = Vector2(4500, 5000)
 script = ExtResource("8_05x41")
 recruit_scene = ExtResource("2_3h1ab")
 
-[node name="busik" parent="." unique_id=1669919423 instance=ExtResource("1_gfjgm")]
+[node name="busik" parent="." unique_id=1669919423 groups=["busik"] instance=ExtResource("1_gfjgm")]
 position = Vector2(5000, 5000)
+
+[node name="CollectionBar" type="ProgressBar" parent="." unique_id=1187772926]
+visible = false
+offset_left = -35.0
+offset_top = -65.0
+offset_right = 35.0
+offset_bottom = -57.0
+theme_override_colors/font_color = Color(0.33131075, 0.5261627, 0.93839574, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_05x41")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gqbix")
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="GarageLayer" type="CanvasLayer" parent="." unique_id=289495119]
+process_mode = 3
+
+[node name="Garage" parent="GarageLayer" unique_id=2006675825 instance=ExtResource("9_gqbix")]
+visible = false
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1739522596]
+process_mode = 3
+layer = 100
+
+[node name="FadeRect" type="ColorRect" parent="TransitionLayer" unique_id=1593555799]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

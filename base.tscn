@@ -19,3 +19,4 @@ color = Color(0.32988414, 0.43117276, 0.9630328, 1)
 shape = SubResource("RectangleShape2D_1xynp")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
