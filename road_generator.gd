@@ -12,24 +12,18 @@ const ASPHALT_TEXTURE: Texture2D = preload("res://textures/asphalt_texture.png")
 const SIDEWALK_TEXTURE: Texture2D = preload("res://textures/sidewalk_texture.png")
 
 const CROSSWALK_COLOR := Color(0.85, 0.85, 0.82)
+const LANE_MARK_COLOR := Color(0.9, 0.82, 0.55)
 const CROSSWALK_STRIPE_WIDTH := 12.0
 const CROSSWALK_STRIPE_GAP := 10.0
 const CROSSWALK_DEPTH := 65.0
 const CROSSWALK_OFFSET := 165.0
-
-const ROAD_COLOR := Color(0.15, 0.15, 0.15)
-const SIDEWALK_COLOR := Color(0.45, 0.45, 0.45)
-const LANE_MARK_COLOR := Color(0.9, 0.82, 0.55)
-
 const LANE_MARK_LENGTH := 36.0
 const LANE_MARK_GAP := 30.0
 const LANE_MARK_WIDTH := 5.0
-
-const VERTICAL_MIN_DISTANCE := 1000
-const VERTICAL_MAX_DISTANCE := 1700
-
-const HORIZONTAL_MIN_DISTANCE := 800
-const HORIZONTAL_MAX_DISTANCE := 1300
+const VERTICAL_MIN_DISTANCE := 1100
+const VERTICAL_MAX_DISTANCE := 1600
+const HORIZONTAL_MIN_DISTANCE := 1050
+const HORIZONTAL_MAX_DISTANCE := 1450
 
 const T_JUNCTION_CHANCE := 0.35
 
@@ -44,17 +38,20 @@ var horizontal_roads: Array[int] = []
 # 2 = низ
 # 3 = лево
 var closed_edges: Dictionary = {}
+var sidewalk_rects: Array[Rect2] = []
+var crosswalk_rects: Array[Rect2] = []
 
+const NAV_CELL_SIZE := 35.0
+const NAV_GRID_SIZE := int(MAP_SIZE / NAV_CELL_SIZE)
+
+var navigation_grid := AStarGrid2D.new()
 
 func _ready() -> void:
 	rng.randomize()
 
+func generate_map_layout() -> void:
 	generate_road_positions()
 	generate_junctions()
-	generate_roads()
-	generate_crosswalks()
-	generate_sidewalk_collisions()
-
 
 # ==========================================================
 # СОЗДАНИЕ ТЕКСТУРНЫХ ПРЯМОУГОЛЬНИКОВ
@@ -73,6 +70,12 @@ func _add_textured_rect(
 	rect.stretch_mode = TextureRect.STRETCH_TILE
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(rect)
+
+	# Запоминаем геометрию только тротуаров.
+	if texture == SIDEWALK_TEXTURE:
+		sidewalk_rects.append(
+			Rect2(rect_position, rect_size)
+		)
 
 
 # ==========================================================
@@ -223,21 +226,12 @@ func is_edge_closed(
 
 	return closed_edges[key] == direction
 
-
-# ==========================================================
-# ГЕНЕРАЦИЯ ДОРОГ
-# ==========================================================
-
-func generate_roads() -> void:
-	generate_sidewalks()
-	generate_road_segments()
-
-
 # ==========================================================
 # ТРОТУАРЫ
 # ==========================================================
 
 func generate_sidewalks() -> void:
+	sidewalk_rects.clear()
 	# Горизонтальные тротуары.
 	for y_index in range(horizontal_roads.size()):
 		var y: float = horizontal_roads[y_index]
@@ -635,6 +629,7 @@ func _add_wall(
 # ==========================================================
 
 func generate_crosswalks() -> void:
+	crosswalk_rects.clear()
 	for x_index in range(vertical_roads.size()):
 		for y_index in range(horizontal_roads.size()):
 			var x: float = vertical_roads[x_index]
@@ -715,6 +710,9 @@ func _add_crosswalk(
 	crosswalk_position: Vector2,
 	crosswalk_size: Vector2
 ) -> void:
+	crosswalk_rects.append(
+		Rect2(crosswalk_position, crosswalk_size)
+	)
 	var stripe_length: float = CROSSWALK_STRIPE_WIDTH
 	var stripe_step: float = CROSSWALK_STRIPE_WIDTH + CROSSWALK_STRIPE_GAP
 
@@ -742,3 +740,128 @@ func _add_crosswalk(
 			add_child(stripe)
 
 			stripe_y += stripe_step
+
+func restore_map(data: Dictionary) -> void:
+	for child in get_children():
+		remove_child(child)
+		child.free()
+
+	vertical_roads = data["vertical_roads"].duplicate()
+	horizontal_roads = data["horizontal_roads"].duplicate()
+	closed_edges = data["closed_edges"].duplicate(true)
+
+	generate_sidewalks()
+	generate_road_segments()
+	generate_crosswalks()
+	generate_navigation_grid()
+	generate_sidewalk_collisions()
+
+func get_map_data() -> Dictionary:
+	return {
+		"vertical_roads": vertical_roads.duplicate(),
+		"horizontal_roads": horizontal_roads.duplicate(),
+		"closed_edges": closed_edges.duplicate(true)
+	}
+
+func get_sidewalk_rects() -> Array[Rect2]:
+	return sidewalk_rects.duplicate()
+
+# ==========================================================
+# ПОСТРОЕНИЕ НАВИГАЦИОННОЙ СЕТКИ
+# ==========================================================
+
+func generate_navigation_grid() -> void:
+	navigation_grid = AStarGrid2D.new()
+
+	navigation_grid.region = Rect2i(
+		0,
+		0,
+		NAV_GRID_SIZE,
+		NAV_GRID_SIZE
+	)
+
+	navigation_grid.cell_size = Vector2.ONE * NAV_CELL_SIZE
+	navigation_grid.offset = Vector2.ZERO
+	navigation_grid.default_compute_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+	navigation_grid.default_estimate_heuristic = AStarGrid2D.HEURISTIC_OCTILE
+
+	navigation_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
+	navigation_grid.update()
+
+	# Сначала закрываем всю сетку.
+	for x in range(NAV_GRID_SIZE):
+		for y in range(NAV_GRID_SIZE):
+			navigation_grid.set_point_solid(
+				Vector2i(x, y),
+				true
+			)
+
+	# Затем открываем ячейки, попадающие на тротуары.
+	for sidewalk in sidewalk_rects:
+		var min_x := maxi(
+			0,
+			int(floor(sidewalk.position.x / NAV_CELL_SIZE))
+		)
+		var min_y := maxi(
+			0,
+			int(floor(sidewalk.position.y / NAV_CELL_SIZE))
+		)
+		var max_x := mini(
+			NAV_GRID_SIZE - 1,
+			int(ceil(sidewalk.end.x / NAV_CELL_SIZE))
+		)
+		var max_y := mini(
+			NAV_GRID_SIZE - 1,
+			int(ceil(sidewalk.end.y / NAV_CELL_SIZE))
+		)
+
+		for x in range(min_x, max_x + 1):
+			for y in range(min_y, max_y + 1):
+				var cell_center := Vector2(
+					(x + 0.5) * NAV_CELL_SIZE,
+					(y + 0.5) * NAV_CELL_SIZE
+				)
+
+				# Оставляем небольшой запас от краёв.
+				var safe_rect := sidewalk.grow(-10.0)
+
+				if safe_rect.has_point(cell_center):
+					navigation_grid.set_point_solid(
+						Vector2i(x, y),
+						false
+					)
+	# Открываем клетки пешеходных переходов.
+	for crosswalk in crosswalk_rects:
+		var min_x := maxi(
+			0,
+			int(floor(crosswalk.position.x / NAV_CELL_SIZE))
+		)
+		var min_y := maxi(
+			0,
+			int(floor(crosswalk.position.y / NAV_CELL_SIZE))
+		)
+		var max_x := mini(
+			NAV_GRID_SIZE - 1,
+			int(ceil(crosswalk.end.x / NAV_CELL_SIZE))
+		)
+		var max_y := mini(
+			NAV_GRID_SIZE - 1,
+			int(ceil(crosswalk.end.y / NAV_CELL_SIZE))
+		)
+
+		for x in range(min_x, max_x + 1):
+			for y in range(min_y, max_y + 1):
+				var cell_center := Vector2(
+					(x + 0.5) * NAV_CELL_SIZE,
+					(y + 0.5) * NAV_CELL_SIZE
+				)
+
+				if crosswalk.has_point(cell_center):
+					navigation_grid.set_point_solid(
+						Vector2i(x, y),
+						false
+					)
+
+
+func get_navigation_grid() -> AStarGrid2D:
+	return navigation_grid

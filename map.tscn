@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cqmmmo1tqan00" path="res://busik.tscn" id="1_gfjgm"]
 [ext_resource type="PackedScene" uid="uid://c2oeqyptabg1f" path="res://recruit.tscn" id="2_3h1ab"]
 [ext_resource type="Script" uid="uid://dtmek4hw2kifv" path="res://minimap.gd" id="3_71pa8"]
+[ext_resource type="Texture2D" uid="uid://ci0jc6i4ci2fm" path="res://assets/grass.png" id="3_sb2pt"]
 [ext_resource type="AudioStream" uid="uid://coyjh2qq415hg" path="res://music/MapLevel1.wav" id="4_gqbix"]
 [ext_resource type="PackedScene" uid="uid://c7tpqqes6no61" path="res://base.tscn" id="4_p5pve"]
 [ext_resource type="Script" uid="uid://cvqu8as8b5mwa" path="res://road_generator.gd" id="6_iw27f"]
 [ext_resource type="Script" uid="uid://crw37ucdhaxw2" path="res://people_manager.gd" id="8_05x41"]
 [ext_resource type="PackedScene" uid="uid://bwwcpg0pr4axi" path="res://garage.tscn" id="9_gqbix"]
+[ext_resource type="Script" uid="uid://f5s7i4a4kefa" path="res://assets/buildings/building_generator.gd" id="9_oysan"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05x41"]
 content_margin_left = 3.0
@@ -38,6 +40,15 @@ corner_detail = 6
 position = Vector2(0, -1)
 script = ExtResource("1_3vi7k")
 recruit_scene = ExtResource("2_3h1ab")
+
+[node name="Ground" type="Sprite2D" parent="." unique_id=279338902]
+z_index = -100
+z_as_relative = false
+texture_repeat = 2
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_sb2pt")
+centered = false
+region_rect = Rect2(0, 0, 15000, 15000)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=711795597]
 
@@ -98,6 +109,7 @@ recruit_scene = ExtResource("2_3h1ab")
 
 [node name="busik" parent="." unique_id=1669919423 groups=["busik"] instance=ExtResource("1_gfjgm")]
 position = Vector2(5000, 5000)
+scale = Vector2(0.8, 0.8)
 
 [node name="CollectionBar" type="ProgressBar" parent="." unique_id=1187772926]
 visible = false
@@ -111,6 +123,9 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_gqbix")
 max_value = 10.0
 step = 1.0
 show_percentage = false
+
+[node name="CityBuildings" type="Node2D" parent="." unique_id=527900657]
+script = ExtResource("9_oysan")
 
 [node name="GarageLayer" type="CanvasLayer" parent="." unique_id=289495119]
 process_mode = 3

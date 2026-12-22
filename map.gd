@@ -8,11 +8,38 @@ var cash := 0
 
 var rng := RandomNumberGenerator.new()
 
+const MAP_SIZE := 15000
+const GRASS_TEXTURE: Texture2D = preload("res://assets/grass.png")
+
+var selected_base_data: Dictionary = {}
+
 func _ready() -> void:
-	
-	place_base()
 	rng.randomize()
+	create_ground()
+
+	# Генерируем дорожную сетку
+	$Roads.generate_map_layout()
+
+	# Размещаем базу
+	if not place_base():
+		push_error("Не удалось найти место для базы")
+		return
+
+	# Создаём дороги, тротуары и переходы
+	$Roads.restore_map($Roads.get_map_data())
+
+	# Создаём территорию базы
+	generate_base_area(selected_base_data)
+
+	# Создаём коллизии кварталов
 	create_block_collisions()
+
+	# Генерируем здания и сразу применяем их
+	$CityBuildings.generate_city(true)
+
+	# Создаём жителей
+	$PeopleManager.regenerate_people()
+
 	update_recruit_counter()
 	
 func is_position_in_base(check_position: Vector2) -> bool:
@@ -81,248 +108,116 @@ func show_cash_popup(amount: int) -> void:
 	popup.modulate.a = 1.0
 	popup.rotation = 0.0
 
-func place_base() -> void:
-
+func place_base() -> bool:
 	var roads = $Roads
 	var base = $Base
-	var base_size = base.get_node("Body").size
+	var base_size: Vector2 = base.get_node("Body").size
 
 	var possible_positions: Array[Dictionary] = []
 
-	for y_index in range(
-		roads.horizontal_roads.size() - 1
-	):
+	const BUILDING_WIDTH: float = 663.0
+	const MIN_HOUSE_WIDTH: float = 119.6
+	const SIDE_MARGIN: float = 190.0
+	const MIN_FREE_HEIGHT: float = 547.5
 
-		var y1 = roads.horizontal_roads[y_index]
-		var y2 = roads.horizontal_roads[y_index + 1]
+	for y_index in range(roads.horizontal_roads.size() - 1):
+		var y1: float = roads.horizontal_roads[y_index]
+		var y2: float = roads.horizontal_roads[y_index + 1]
 
-		for x_index in range(
-			roads.vertical_roads.size() - 1
-		):
+		for x_index in range(roads.vertical_roads.size() - 1):
+			var x1: float = roads.vertical_roads[x_index]
+			var x2: float = roads.vertical_roads[x_index + 1]
 
-			var x1 = roads.vertical_roads[x_index]
-			var x2 = roads.vertical_roads[x_index + 1]
+			var block_width: float = x2 - x1
+			var block_height: float = y2 - y1
 
-			var block_width = x2 - x1
-			var block_height = y2 - y1
+			var free_width: float = block_width - 380.0
+			var free_height: float = block_height - 380.0
 
-			if block_width < base_size.x + 300:
+			if free_height < MIN_FREE_HEIGHT:
 				continue
 
-			if block_height < base_size.y + 300:
+			var base_x_positions: Array[float] = []
+
+			if free_width >= BUILDING_WIDTH and free_width <= BUILDING_WIDTH + 30.0:
+				base_x_positions.append((x1 + x2) * 0.5)
+
+			elif free_width >= BUILDING_WIDTH + MIN_HOUSE_WIDTH:
+				base_x_positions.append(
+					x1 + SIDE_MARGIN + BUILDING_WIDTH * 0.5
+				)
+
+				base_x_positions.append(
+					x2 - SIDE_MARGIN - BUILDING_WIDTH * 0.5
+				)
+			else:
 				continue
 
+			if roads.is_edge_closed(x_index, y_index + 1, 1):
+				continue
 
-			# Нижняя сторона
+			if roads.is_edge_closed(x_index + 1, y_index + 1, 3):
+				continue
 
-			if not roads.is_edge_closed(
-				x_index,
-				y_index + 1,
-				1
-			) and not roads.is_edge_closed(
-				x_index + 1,
-				y_index + 1,
-				3
-			):
-						
+			for base_x in base_x_positions:
 				possible_positions.append({
 					"position": Vector2(
-						x1 + block_width * 0.5,
-						y2 - 120 - 70 - base_size.y * 0.5
+						base_x,
+						y2 - 120.0 - 70.0 - base_size.y * 0.5
 					),
 					"rotation": 0.0,
 					"block_width": block_width,
-					"block_height": block_height
-				})
-
-
-			# Верхняя сторона
-
-			if not roads.is_edge_closed(
-				x_index,
-				y_index,
-				1
-			) and not roads.is_edge_closed(
-				x_index + 1,
-				y_index,
-				3
-			):
-				possible_positions.append({
-					"position": Vector2(
-						x1 + block_width * 0.5,
-						y1 + 120 + 70 + base_size.y * 0.5
-					),
-					"rotation": PI,
-					"block_width": block_width,
-					"block_height": block_height
-				})
-
-			# Левая сторона
-
-			if not roads.is_edge_closed(
-				x_index,
-				y_index,
-				2
-			) and not roads.is_edge_closed(
-				x_index,
-				y_index + 1,
-				0
-			):
-				possible_positions.append({
-					"position": Vector2(
-						x1 + 120 + 70 + base_size.x * 0.5 + 20,
-						y1 + block_height * 0.5
-					),
-					"rotation": PI / 2,
-					"block_width": block_width,
-					"block_height": block_height
-				})
-
-
-			# Правая сторона
-
-			if not roads.is_edge_closed(
-				x_index + 1,
-				y_index,
-				2
-			) and not roads.is_edge_closed(
-				x_index + 1,
-				y_index + 1,
-				0
-			):
-				possible_positions.append({
-					"position": Vector2(
-						x2 - 120 - 70 - base_size.x * 0.5 - 20,
-						y1 + block_height * 0.5
-					),
-					"rotation": -PI / 2,
-					"block_width": block_width,
-					"block_height": block_height
+					"block_height": block_height,
+					"sprite_offset_x": base_x - (x1 + x2) * 0.5
 				})
 
 	if possible_positions.is_empty():
-		return
+		return false
 
-
-	var random_index = rng.randi_range(
+	var random_index: int = rng.randi_range(
 		0,
 		possible_positions.size() - 1
 	)
 
-	var selected = possible_positions[random_index]
+	var selected: Dictionary = possible_positions[random_index]
+
+	selected_base_data = selected.duplicate(true)
 
 	base.position = selected["position"]
-	base.rotation = selected["rotation"]
+	base.rotation = 0.0
 
 	$busik.position = base.position
-	$busik.rotation = base.rotation
-	
-	generate_base_area(selected)
+	$busik.rotation = 0.0
 
-func generate_base_area(data: Dictionary) -> void:
+	return true
 
+func generate_base_area(_data: Dictionary) -> void:
 	var base_visual = $BaseVisual
+
+	for child in base_visual.get_children():
+		base_visual.remove_child(child)
+		child.free()
+
 	var base = $Base
 
-	var block_width: float = data["block_width"]
-	var block_height: float = data["block_height"]
-	var base_rotation: float = data["rotation"]
+	var visual := Sprite2D.new()
 
-	var base_size = base.get_node("Body").size
+	visual.texture = load("res://assets/buildings/CityAtlas_1.png")
+	visual.region_enabled = true
+	visual.region_rect = Rect2(641, 569, 442, 261)
 
-
-	# ----------------------------------------------------------
-	# Свободное пространство между тротуарами
-	# ----------------------------------------------------------
-
-	var free_width = block_width - 380.0
-	var free_height = block_height - 380.0
-
-
-	# ----------------------------------------------------------
-	# Размер территории базы
-	# ----------------------------------------------------------
-
-	var territory_width: float
-	var territory_depth: float
-
-
-	# База смотрит вверх или вниз
-	if base_rotation == 0.0 or base_rotation == PI:
-
-		# Ширина вдоль дороги
-		if free_width >= 600.0:
-			territory_width = 300.0
-		else:
-			territory_width = free_width
-
-		# Глубина от дороги в сторону квартала
-		territory_depth = min(
-			free_height,
-			400.0
-		)
-
-		# Если после 400 px осталось меньше 150 px,
-		# дорисовываем территорию до противоположного тротуара.
-		if free_height - territory_depth < 150.0:
-			territory_depth = free_height
-
-
-	# База смотрит влево или вправо
-	else:
-
-		# Ширина вдоль дороги
-		if free_height >= 600.0:
-			territory_width = 300.0
-		else:
-			territory_width = free_height
-
-		# Глубина от дороги в сторону квартала
-		territory_depth = min(
-			free_width,
-			400.0
-		)
-
-		# Если после 400 px осталось меньше 150 px,
-		# дорисовываем территорию до противоположного тротуара.
-		if free_width - territory_depth < 150.0:
-			territory_depth = free_width
-
-
-	# ----------------------------------------------------------
-	# Создаём визуальную территорию
-	# ----------------------------------------------------------
-
-	var visual = ColorRect.new()
-
-	visual.size = Vector2(
-		territory_width,
-		territory_depth
-	)
-
-	# Территория начинается от края гаража,
-	# обращённого внутрь квартала.
+	visual.scale = Vector2(1.5, 1.5)
+	visual.centered = false
 
 	visual.position = Vector2(
-		-territory_width * 0.5,
-		base_size.y * 0.5 - territory_depth
-	)
-
-	visual.color = Color(
-		0.25,
-		0.35,
-		0.25
+		-331.5,
+		-321.5
 	)
 
 	base_visual.add_child(visual)
 
-
-	# ----------------------------------------------------------
-	# Привязываем территорию к гаражу
-	# ----------------------------------------------------------
-
 	base_visual.position = base.position
-	base_visual.rotation = base.rotation
+	base_visual.rotation = 0.0
 
 func create_block_collisions() -> void:
 	var roads = $Roads
@@ -334,7 +229,9 @@ func create_block_collisions() -> void:
 		return
 
 	if has_node("BlockCollisions"):
-		get_node("BlockCollisions").queue_free()
+		var old_obstacles = get_node("BlockCollisions")
+		remove_child(old_obstacles)
+		old_obstacles.free()
 
 	var obstacles := Node2D.new()
 	obstacles.name = "BlockCollisions"
@@ -596,3 +493,26 @@ func _add_collision_rect(
 	body.position = collision_position
 	body.add_child(shape)
 	parent_node.add_child(body)
+
+func create_ground() -> void:
+	if has_node("Ground"):
+		var old_ground = get_node("Ground")
+		remove_child(old_ground)
+		old_ground.free()
+
+	var ground := Sprite2D.new()
+	ground.name = "Ground"
+	ground.texture = GRASS_TEXTURE
+	ground.centered = false
+	ground.position = Vector2.ZERO
+	ground.scale = Vector2(0.3, 0.3)
+
+	ground.region_enabled = true
+	ground.region_rect = Rect2(0, 0, 50000, 50000)
+	ground.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+
+	ground.z_as_relative = false
+	ground.z_index = -4096
+	
+	add_child(ground)
+	move_child(ground, 0)

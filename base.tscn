@@ -8,7 +8,10 @@ size = Vector2(100, 140)
 [node name="Base" type="Area2D" unique_id=1622265807]
 script = ExtResource("1_rpg24")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=307659340]
+
 [node name="Body" type="ColorRect" parent="." unique_id=524723523]
+visible = false
 offset_left = -50.0
 offset_top = -70.0
 offset_right = 50.0
